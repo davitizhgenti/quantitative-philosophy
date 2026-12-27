@@ -11,7 +11,7 @@ web: pictures
 	@$(PY) -m tools.site build/web && echo "build/web is ready"
 
 show: web
-	@echo "open http://localhost:8000"; cd build/web && python3 -m http.server --bind 127.0.0.1 8000
+	@echo "open http://localhost:8642"; cd build/web && python3 -m http.server --bind 127.0.0.1 8642
 
 pdf: pictures
 	@mkdir -p build && $(PY) -m tools.look > build/colours.tex
