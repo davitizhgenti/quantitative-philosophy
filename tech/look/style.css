@@ -1,21 +1,24 @@
-@font-face { font-family: FiraGO; font-weight: 400; font-display: swap; src: url(FiraGO-400.woff2); }
-@font-face { font-family: FiraGO; font-weight: 600; font-display: swap; src: url(FiraGO-600.woff2); }
+@font-face { font-family: FiraGO; font-weight: 400; font-display: swap; src: url(../fonts/FiraGO-400.woff2); }
+@font-face { font-family: FiraGO; font-weight: 600; font-display: swap; src: url(../fonts/FiraGO-600.woff2); }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--page); color: var(--text); font: 400 16px/1.5 FiraGO, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--text); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 b { font-weight: 600; }
-h1 { margin-top: 16px; }
 h1, h2 { font-size: 28px; font-weight: 400; line-height: 1.2; }
 h2 { margin: 48px 0 16px; }
+h3 { margin: 32px 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.idea { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--text); }
+.idea h2 { margin-top: 0; }
+.top { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+iframe { display: block; width: 100%; height: 480px; border: 0; margin-top: 16px; }
 .n { color: var(--muted); margin-right: 12px; }
 math { font-family: FiraGO, math; }
 mi { text-transform: none; font-style: italic; }
 
 /* the sheet */
 main { max-width: 840px; margin: 0 auto; padding: 32px 40px 48px; }
-.back { font-size: 14px; }
 tr.part th { padding: 8px 12px; background: var(--stripe); }
 .say { font-size: 20px; line-height: 1.4; margin: 16px 0 24px; max-width: 34em; }
 table { width: 100%; border-collapse: collapse; }
@@ -24,24 +27,20 @@ table, thead th { border: 1px solid var(--line); }
 th { font-weight: 400; font-size: 14px; line-height: 24px; color: var(--muted); }
 thead th { background: var(--head); color: var(--text); }
 .facts th, .parts th { width: 144px; background: var(--stripe); }
-.drawing, .try, .parts, .more { margin-top: 24px; }
+.drawing, .parts { margin-top: 24px; }
 .drawing { border: 1px solid var(--line); overflow-x: auto; }
 .drawing img { display: block; width: 100%; min-width: 600px; height: auto; }
-.more p + p { margin-top: 12px; }
 .proposed { border: 1px dashed var(--muted); padding: 0 6px; }
 .needs-rethinking { color: var(--warning); }
 .rejected { color: var(--muted); text-decoration: line-through; }
-.turn { display: flex; justify-content: space-between; gap: 16px; margin-top: 32px; }
-.turn a { border: 1px solid var(--text); padding: 8px 16px; color: var(--text); text-decoration: none; }
-.turn a:hover { background: var(--head); }
-main > p:not(.turn, .say, .back) { max-width: 66ch; margin-top: 16px; }
-h2 + p:not(.turn, .say) { margin-top: 0; }
+main p:not(.say, .top) { max-width: 66ch; margin-top: 16px; }
+main h3 + p:not(.say) { margin-top: 0; }
 .tests { margin-top: 16px; }
 .tests td:nth-child(2) { width: 36%; }
 .tests .stand { width: 116px; }
 .tally { white-space: nowrap; }
-main > ul { padding-left: 20px; margin-top: 16px; }
-main > ul li + li { margin-top: 8px; }
+main ul { padding-left: 20px; margin-top: 16px; }
+main ul li + li { margin-top: 8px; }
 
 /* the map */
 .map { margin-top: 24px; border: 1px solid var(--line); padding: 16px; }
@@ -72,7 +71,7 @@ input[type=range]::-moz-range-track { height: 2px; background: var(--muted); }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 24px; margin-top: -11px; background: var(--accent); border-radius: 2px; }
 input[type=range]::-moz-range-thumb { width: 12px; height: 24px; background: var(--accent); border: 0; border-radius: 2px; }
 
-@media (max-width: 760px) {
+@media (max-width: 700px) {
   main { padding: 24px 16px 48px; }
   .parts, .parts tbody, .parts tr, .parts th, .parts td { display: block; width: 100%; border: 0; }
   .parts { border: 1px solid var(--line); }

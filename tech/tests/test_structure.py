@@ -15,7 +15,7 @@ def test_the_rules_hold(): assert problems(IDEAS) == []
 @pytest.mark.parametrize("label", BY)
 def test_code_imports_only_ideas_it_rests_on(label):
     allowed = {BY[x].folder for x in closure(label)}
-    for f in (TECH / "models" / BY[label].folder).glob("*.py"):
+    for f in [*(TECH / "models" / BY[label].folder).glob("*.py"), *(ROOT / "ideas" / BY[label].folder).rglob("*.py")]:
         for n in ast.walk(ast.parse(f.read_text())):
             for m in [n.module] if isinstance(n, ast.ImportFrom) else [a.name for a in n.names] if isinstance(n, ast.Import) else []:
                 if m and m.startswith("models."): assert m.split(".")[1] in allowed, f"{f.name} imports {m}"
@@ -32,7 +32,7 @@ def test_it_works_alone(label, tmp_path):
     for d in ("docs", "fonts"): shutil.copytree(TECH / d, tech / d)
     shutil.copy(TECH / "pyproject.toml", tech)
     folder = BY[label].folder
-    for cmd in (["pytest", "-p", "no:cacheprovider", f"models/{folder}"], [f"models.{folder}.picture"]):
+    for cmd in (["pytest", "-p", "no:cacheprovider", f"../ideas/{folder}"], [f"models.{folder}.picture"]):
         r = subprocess.run([sys.executable, "-m", *cmd], cwd=tech, capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
     assert (tech / f"build/pictures/{folder}.svg").exists()
@@ -43,8 +43,8 @@ def test_rejecting_an_idea_flags_exactly_what_rests_on_it(label):
     assert {x for x, s in now.items() if s == "needs rethinking"} == falls(IDEAS, label)
     assert now[label] == "rejected"
 
-def test_every_experiment_in_a_folder_is_shown():
-    for i in IDEAS: assert {f.name for f in (ROOT / "ideas" / i.folder).iterdir()} - {f"{i.folder}.tex", f"{i.folder}.html"} == set(i.experiments), i.label
+def test_every_idea_folder_has_the_same_three_things():
+    for i in IDEAS: assert {f.name for f in (ROOT / "ideas" / i.folder).iterdir()} == {f"{i.folder}.tex", "experiments", "tests"}, i.label
 
 def test_no_world_test_is_listed_twice():
     numbers = [n for i in IDEAS for n, _ in i.tests]
@@ -53,11 +53,11 @@ def test_no_world_test_is_listed_twice():
 def test_every_colour_comes_from_the_design():
     """Pages, sliders, drawings and print use only the colours in docs/design.md."""
     known = {c.lower() for c in tokens().values()} | {"#000000"}
-    files = [*(TECH / "look").iterdir(), *(TECH / "tools").rglob("*.py"), *(TECH / "tools").glob("*.sty"), *(ROOT / "ideas").rglob("*.slider.html"), *(TECH / "models").rglob("*.py"), *(TECH / "build/pictures").glob("*.svg")]
+    files = [ROOT / "index.html", *(TECH / "look").iterdir(), *(TECH / "tools").rglob("*.py"), *(TECH / "tools").glob("*.sty"), *(ROOT / "ideas").rglob("*.html"), *(TECH / "models").rglob("*.py"), *(TECH / "build/pictures").glob("*.svg")]
     for f in files: assert {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", f.read_text())} <= known, f
 
 def test_the_philosophy_folder_holds_only_the_ideas():
-    assert {f.name for f in (ROOT / "ideas").iterdir()} - {"decisions.html"} == {i.folder for i in IDEAS} | {"theory.tex", "decisions.tex"}
+    assert {f.name for f in (ROOT / "ideas").iterdir()} == {i.folder for i in IDEAS} | {"theory.tex", "decisions.tex"}
 
 CARD = r"\begin{idea}[X]\label{x}\kind{bet}\standing{agreed}{2026-01-01}\uses{%s}\say{%s}\example{e}\why{w}\objection{o}\dropif{d}\end{idea}"
 

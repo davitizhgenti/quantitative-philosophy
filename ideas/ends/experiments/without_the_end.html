@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take the end away</title>
+<meta name="description" content="Tick what is valued for itself, and see what else gets value from it.">
+<link rel="stylesheet" href="../../../tech/build/style.css">
+<script src="../../../tech/look/experiment.js"></script>
+<body class="try">
+<table>
+<thead><tr><th>Valued for itself</th><th>What it helps to get</th><th>So it has</th></tr></thead>
+<tbody id="things"></tbody>
+</table>
+<p class="words" id="words" aria-live="polite"></p>
+<script id="model">
+// The same rule as model.py; test_model.py checks that they agree.
+const SERVES = { "staying alive": [], eating: ["staying alive"], bread: ["eating"], wheat: ["bread"], sand: [] };
+function valued(ends) {
+  const out = new Set(ends);
+  for (let size = -1; size !== out.size;) {
+    size = out.size;
+    for (const x in SERVES) if (SERVES[x].some(g => out.has(g))) out.add(x);
+  }
+  return Object.keys(SERVES).filter(x => out.has(x));
+}
+</script>
+<script>
+const things = document.getElementById("things");
+things.innerHTML = Object.keys(SERVES).map((x, i) => `<tr><td><label><input type="checkbox" value="${x}" ${i ? "" : "checked"}> ${x}</label></td><td>${SERVES[x][0] || "nothing"}</td><td></td></tr>`).join("");
+function show() {
+  const ends = [...things.querySelectorAll("input:checked")].map(b => b.value), v = valued(ends);
+  for (const row of things.rows) {
+    const x = row.querySelector("input").value;
+    row.cells[2].innerHTML = ends.includes(x) ? "<b>value of its own</b>" : v.includes(x) ? "value, because it leads there" : "no value";
+  }
+  document.getElementById("words").textContent = !ends.length ? "With no end, nothing has value. The chain has nowhere to stop."
+    : v.length === 1 ? "Nothing here leads to that end, so nothing else has value." : `${v.length} of 5 have value, and all of it comes from ${ends.join(" and ")}.`;
+}
+things.addEventListener("change", show); show();
+</script>

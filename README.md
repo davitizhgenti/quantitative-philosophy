@@ -1,17 +1,18 @@
 # Value and price, in small ideas
 
-A theory of why things have value and how that becomes a price. To read it, open `index.html` with a double-click.
+A theory of why things have value and how that becomes a price. To read it, open `index.html` with a double-click. It is one page, made from the ideas, so don't edit it.
 
 Each idea is one folder in `ideas/`. For example, `ideas/existence/` holds:
 
-| File | What it is |
+| | |
 |---|---|
 | `existence.tex` | the text: **edit this** |
-| `existence.html` | the page: read this. It is made from the text, so don't edit it. |
-| `is_it_in.slider.html` | something to play with, shown on the page |
+| `experiments/` | anything interesting. Put an HTML page, a picture or a GIF here and it shows up in the idea. |
+| `tests/` | is it true? `world.tex` lists every test against the world, failures too. `test_model.py` checks the model. |
 
 `ideas/theory.tex` is the list of ideas in order. `ideas/decisions.tex` says what was agreed or rejected, and when.
 
-After an edit, run `make` and refresh the page. `make pdf` also makes one PDF, `theory.pdf`, and `make check` runs every check.
+- `make` puts your edits into the page. `make watch` keeps doing it while you write; refresh to see them.
+- `make pdf` makes `theory.pdf`. `make check` runs every check.
 
 `tech/` holds everything technical. You can ignore it to read or write the theory.

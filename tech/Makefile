@@ -1,10 +1,14 @@
 PY := .venv/bin/python
 export PYTHONPATH := .
+export PYTHONDONTWRITEBYTECODE := 1
 export PATH := $(HOME)/.elan/bin:$(PATH)
-.PHONY: pages pictures pdf check models structure lean detach
+.PHONY: page watch pictures pdf check models structure lean detach
 
-pages: pictures
-	@$(PY) -m tools.pages && echo "open index.html"
+page: pictures
+	@$(PY) -m tools.page && echo "open index.html"
+
+watch: page
+	@$(PY) -m tools.page --watch
 
 pictures: $(patsubst models/%/picture.py,picture-%,$(wildcard models/*/picture.py))
 picture-%: ; @$(PY) -m models.$*.picture
@@ -17,7 +21,7 @@ pdf: pictures
 detach: ; @$(PY) -m tools.ideas detach $(IDEA)
 
 check: models structure lean
-models: ; $(PY) -m pytest -n 4 models
+models: ; $(PY) -m pytest -n 4 -c pyproject.toml --rootdir=.. ../ideas
 structure: ; $(PY) -m pytest -n 4 tests
 lean:
 	@! grep -rnw sorry lean --include=*.lean --exclude-dir=.lake

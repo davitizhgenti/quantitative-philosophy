@@ -1,9 +1,6 @@
 # made by `make`
 /index.html
 /theory.pdf
-/ideas/decisions.html
-/ideas/*/*.html
-!/ideas/*/*.slider.html
 tech/.venv/
 tech/build/
 tech/lean/.lake/

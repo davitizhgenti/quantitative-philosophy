@@ -1,3 +1,0 @@
-#!/bin/sh
-# plasTeX asks this where a TeX file is. Ours all sit in the repo, so the web build needs no LaTeX installed.
-[ -f "$1" ] && echo "$PWD/$1"

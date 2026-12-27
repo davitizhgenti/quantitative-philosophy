@@ -9,6 +9,7 @@ import networkx as nx
 from pydantic import BaseModel, Field
 from tools.look import ROOT
 
+COMMANDS = set("begin end label kind standing uses lean say axiom follows drawing example why objection dropif essay textbf emph".split())
 MAX_IDEAS, MAX_WORDS, MAX_USES = 10, 150, 3
 VERDICTS = ("passed", "failed", "failed narrowly", "inconclusive", "not run")
 
@@ -25,6 +26,7 @@ class Idea(BaseModel):
     parts: dict[str, str]
     axioms: list[str] = []
     follows: list[str] = []
+    essay: str = ""                                      # a longer text, as long as you like
     words: int = Field(le=MAX_WORDS)
     experiments: list[str] = []
     tests: list[tuple[int, Literal[VERDICTS]]] = []      # what the world said: (number, verdict)
@@ -58,7 +60,7 @@ def parse(tex):
                 standing=argument(tex, "standing"), date=argument(tex, "standing", 2), uses=names(argument(tex, "uses")),
                 lean=names(argument(tex, "lean")), say=say, parts=parts, axioms=axioms, follows=follows,
                 words=len(" ".join([say, *axioms, *follows, *parts.values()]).split()),
-                experiments=re.findall(r"\\experiment\{\w+\}\{(.*?)\}", tex))
+                essay=argument(tex, "essay") or "")
 
 def load(root=ROOT):
     """The ideas in theory.tex, in reading order."""
@@ -67,10 +69,11 @@ def load(root=ROOT):
         if section: part = section
         else: ideas.append(parse((root / "ideas" / folder / f"{folder}.tex").read_text()).model_copy(update={"part": part}))
     for i in ideas:
-        rows = re.findall(r"^\\test\{(\d+)\}\{(.*?)\}", (root / "ideas" / i.folder / f"{i.folder}.tex").read_text(), re.M)
+        rows = re.findall(r"^\\test\{(\d+)\}\{(.*?)\}", (root / "ideas" / i.folder / "tests/world.tex").read_text(), re.M)
         for n, verdict in rows:
             if verdict not in VERDICTS: raise ValueError(f"{i.label}: test {n} says '{verdict}', which is not one of {VERDICTS}")
         i.tests = [(int(n), v) for n, v in rows]
+        i.experiments = sorted(f.name for f in (root / "ideas" / i.folder / "experiments").glob("*.*"))
     return ideas
 
 def parts(ideas):
@@ -109,10 +112,11 @@ def problems(ideas, root=ROOT):
         for name, text in i.parts.items():
             if not text.strip(): out.append(f"{i.label}: \\{name} is missing")
         if (i.kind == "axioms") != bool(i.axioms): out.append(f"{i.label}: kind 'axioms' and \\axiom lines go together")
-        for f in ("model.py", "picture.py", "test_model.py"):
-            if not (root / "tech/models" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
-        for f in i.experiments:
-            if not (root / "ideas" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
+        for f in (f"tech/models/{i.folder}/model.py", f"tech/models/{i.folder}/picture.py", f"ideas/{i.folder}/tests/test_model.py"):
+            if not (root / f).exists(): out.append(f"{i.label}: no {f}")
+        text = root / f"ideas/{i.folder}/{i.folder}.tex"
+        used = set(re.findall(r"\\([a-zA-Z]+)", re.sub(r"\$.*?\$", "", text.read_text() if text.exists() else "")))
+        if used - COMMANDS: out.append(f"{i.label}: unknown command {sorted(used - COMMANDS)}")
         if not i.experiments: out.append(f"{i.label}: no experiment")
         seen.add(i.label)
     if not nx.is_directed_acyclic_graph(graph(ideas)): out.append("the ideas go round in a circle")
