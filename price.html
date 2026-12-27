@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html" aria-current="page"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html" aria-current="page"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">8</span>Price</h1>
+<p class="say">A price has to fall between what buyers would pay and what sellers would take. Where in between is open.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>derived</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-12-12</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="omega.html">Omega</a>, <a href="spread.html">Spread</a></td></tr>
+<tr><th scope="row">Used by</th><td>nothing yet</td></tr>
+</table>
+<div class="drawing"><img src="price.svg" width="720" height="440" alt="Drawing: Price"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>With eight buyers and eight sellers, five trades help both sides. That happens only at prices from 1.45 to 1.60. Between just you and Shop A, any price from 1.20 to 2.00 would do.</td></tr>
+<tr><th scope="row">Why believe it</th><td>Above the range, more want to sell than buy. Below it, more want to buy than sell. Many buyers and sellers usually make the range narrow.</td></tr>
+<tr><th scope="row">Best objection</th><td>It doesn’t name the price. We tried a rule for the exact point, and it failed three tests (71, 72 and 73). A crowd can also push a price outside the range, when people buy only to resell.</td></tr>
+<tr><th scope="row">Drop it if</th><td>goods bought to be used keep trading outside the range.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 5 automatic tests. Against the world:</p>
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>42</td><td>When half the cleaner fish are removed, does the price of cleaning rise?</td><td class="sentence">Two of four signs held: more visits per cleaner and more bites per time watched. Visits did not get shorter.</td><td class="stand">failed</td></tr>
+<tr><td>43</td><td>Does a plant pay less for phosphorus when it can choose between two fungi?</td><td class="sentence">18% less, but it could be chance (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.30</mn></mrow></math>).</td><td class="stand">failed</td></tr>
+<tr><td>71</td><td>When one of two airlines leaves a route, does the other raise fares as our rule for the exact price says?</td><td class="sentence">No. The rule needed 0.50 and the data gave <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.04</mn></mrow></math>.</td><td class="stand">failed</td></tr>
+<tr><td>72</td><td>Does the price of coal follow the plant’s cost of gas as the same rule says?</td><td class="sentence">No: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.09</mn></mrow></math> instead of 0.50.</td><td class="stand">failed</td></tr>
+<tr><td>73</td><td>The same, when a coal contract is renewed?</td><td class="sentence">No: 0.03 instead of 0.50. After this third failure the rule was dropped, and only the range is kept.</td><td class="stand">failed</td></tr>
+</tbody></table>
+<h2>Experiments</h2>
+<p><a href="experiments/price/price.html">Find the price</a>: Move the price until as many want to buy as to sell.</p>
+<iframe src="experiments/price/price.html" title="Find the price"></iframe>
+<p class="turn">
+<a href="spread.html">7 Spread</a>
+<a href="chains.html">9 Chains</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

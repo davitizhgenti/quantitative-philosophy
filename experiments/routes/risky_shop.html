@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A shop that sometimes fails</title>
+<meta name="description" content="Shop A is the cheapest, but it may not have your bread. See when that is worth avoiding.">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../experiment.js"></script>
+<body class="try">
+<table id="rows">
+<tbody>
+<tr><td><label for="fails">How often Shop A has no bread</label></td><td class="slide"><input id="fails" type="range" min="0" max="50" value="5"></td><td class="num" id="f"></td></tr>
+<tr><td><label for="miss">What a missed loaf costs you</label></td><td class="slide"><input id="miss" type="range" min="0" max="5" step="0.1" value="3"></td><td class="num" id="m"></td></tr>
+</tbody>
+</table>
+<svg id="pic" height="270" role="img" aria-label="The cost of a loaf by each route, and how much you take from it"></svg>
+<p class="words" id="words" aria-live="polite"></p>
+<script id="model">
+// The same rule as model.py; test_model.py checks that they agree.
+const NEED = 100, PRICES = [1.5, 1.8, 2.0], MOST = [60, 40, Infinity];
+function mix(fails, miss) {
+  const cost = [PRICES[0] + fails * miss, PRICES[1], PRICES[2]], take = [0, 0, 0]; let left = NEED;
+  for (const i of [0, 1, 2].sort((a, b) => cost[a] - cost[b])) { take[i] = Math.min(MOST[i], left); left -= take[i]; }
+  return { cost, take };
+}
+</script>
+<script>
+const NAMES = ["Shop A", "Shop B", "Bake at home"], at = id => document.getElementById(id), y = p => 240 - p * 46;
+function show() {
+  const fails = at("fails").value / 100, miss = +at("miss").value, r = mix(fails, miss), W = at("pic").clientWidth - 24, w = W / 3;
+  at("f").textContent = at("fails").value + "%"; at("m").textContent = miss.toFixed(2);
+  at("pic").innerHTML = NAMES.map((n, i) => {
+    const x = 12 + i * w + 8, used = r.take[i] > 0, mid = x + (w - 16) / 2, risk = r.cost[i] - PRICES[i];
+    return `<rect x="${x}" y="${y(PRICES[i])}" width="${w - 16}" height="${240 - y(PRICES[i])}" style="fill:var(${used ? "--head" : "--page"});stroke:var(--muted)" ${used ? "" : 'stroke-dasharray="4 3"'}/>`
+      + `<rect x="${x}" y="${y(r.cost[i])}" width="${w - 16}" height="${y(PRICES[i]) - y(r.cost[i])}" style="fill:var(--accent)"/>`
+      + `<text x="${mid}" y="${y(r.cost[i]) - 8}">${r.cost[i].toFixed(2)}</text><text x="${mid}" y="228">${used ? "buy " + r.take[i] : "not used"}</text><text x="${mid}" y="261">${n}</text>`;
+  }).join("");
+  at("words").textContent = r.take[0] === 60 ? "Coloured: the cost of the risk. Shop A is still worth it." : r.take[0] ? `Coloured: the cost of the risk. You now take only ${r.take[0]} from Shop A.` : "Coloured: the cost of the risk. The cheapest price is no longer the cheapest way, so you leave Shop A.";
+}
+["fails", "miss"].forEach(id => at(id).addEventListener("input", show)); addEventListener("resize", show); show();
+</script>

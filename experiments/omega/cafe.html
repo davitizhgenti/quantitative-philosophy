@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A café next door bids for the bread</title>
+<meta name="description" content="Raise what the café pays, and see when each shop stops selling to you.">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../experiment.js"></script>
+<body class="try">
+<table id="rows">
+<tbody><tr><td><label for="cafe">What the café pays for a loaf</label></td><td class="slide"><input id="cafe" type="range" min="0" max="2.4" step="0.05" value="1.2"></td><td class="num" id="c"></td></tr></tbody>
+</table>
+<svg id="pic" height="270" role="img" aria-label="What you pay each shop against what the café pays"></svg>
+<p class="words" id="words" aria-live="polite"></p>
+<script id="model">
+// The same formula as model.py; test_model.py checks that they agree.
+const YOU = [1.5, 1.8];
+const omegas = cafe => YOU.map(pay => 1 - cafe / pay);
+</script>
+<script>
+const at = id => document.getElementById(id), y = p => 240 - p * 84, num = v => v.toFixed(2).replace("-", "−");
+function show() {
+  const cafe = +at("cafe").value, o = omegas(cafe), W = at("pic").clientWidth - 24, w = W / 2;
+  at("c").textContent = cafe.toFixed(2);
+  at("pic").innerHTML = YOU.map((pay, i) => {
+    const x = 12 + i * w + 8, mid = x + (w - 16) / 2, yours = o[i] >= 0;
+    return `<rect x="${x}" y="${y(pay)}" width="${w - 16}" height="${240 - y(pay)}" style="fill:var(${yours ? "--head" : "--page"});stroke:var(--muted)" ${yours ? "" : 'stroke-dasharray="4 3"'}/>`
+      + `<text x="${mid}" y="${y(Math.max(pay, cafe)) - 8}">ω ${num(o[i])}</text><text x="${mid}" y="228">${yours ? "sells to you" : "sells to the café"}</text><text x="${mid}" y="261">Shop ${"AB"[i]}, you pay ${pay.toFixed(2)}</text>`;
+  }).join("") + `<path d="M12 ${y(cafe)}H${W + 12}" style="stroke:var(--accent);stroke-width:3"/>`;
+  const lost = o.filter(v => v < 0).length;
+  at("words").textContent = cafe === 0 ? "Nobody else wants the bread, so ω is 1: the shops have only you." : ["The thick line is what the café pays. Both shops still sell to you.", "The café now outbids you at Shop A, so its ω is below 0 and it drops you.", "The café outbids you at both shops. You bake at home."][lost];
+}
+at("cafe").addEventListener("input", show); addEventListener("resize", show); show();
+</script>

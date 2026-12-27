@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html" aria-current="page"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html" aria-current="page"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">6</span>Omega</h1>
+<p class="say">The seller has a switch price too. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi>r</mi><mtext>*</mtext></mrow><mo>&#x0002F;</mo><mi>r</mi></mrow></math> says how far it is from dropping you.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>definition</td></tr>
+<tr><th scope="row">Standing</th><td><span class="proposed">proposed</span>, 2026-12-05</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="switch_price.html">Switch price</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="price.html">Price</a></td></tr>
+</table>
+<div class="drawing"><img src="omega.svg" width="720" height="440" alt="Drawing: Omega"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>You pay Shop A 1.50. A café would pay 1.20 for the same loaves. Below 1.20 the shop would sell to the café, so <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1.20</mn><mo>&#x0002F;</mo><mn>1.50</mn><mo>&#x0003D;</mo><mn>0.20</mn></mrow></math>. If nobody else wanted them, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>.</td></tr>
+<tr><th scope="row">Why believe it</th><td>A trade has two sides, and each can walk away. The same question gives both numbers: what is your best other choice?</td></tr>
+<tr><th scope="row">Best objection</th><td>A seller cares about profit, not price. So <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> is what it keeps after the cost of serving you, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>r</mi><mtext>*</mtext></mrow></mrow></math> is what it would keep elsewhere.</td></tr>
+<tr><th scope="row">Drop it if</th><td>sellers keep serving buyers who leave them less than others would, with nothing else to explain it.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 7 automatic tests. Against the world:</p>
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>64</td><td>Do stocks that depend more on each buyer jump more when they join the S&amp;P 500?</td><td class="sentence">The opposite. The measure of dependence turned out to be almost the same thing as size.</td><td class="stand">failed</td></tr>
+<tr><td>65</td><td>Do coins traded mostly on one exchange fall more when it drops them?</td><td class="sentence">Only 24 events had full data, and we needed 35.</td><td class="stand">inconclusive</td></tr>
+<tr><td>66</td><td>The same, with five more exchanges?</td><td class="sentence">The direction was right but too weak: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.11</mn></mrow></math>, and we needed <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.25</mn></mrow></math>.</td><td class="stand">failed</td></tr>
+<tr><td>70</td><td>Do bitcoin miners react more to income when their margins are thin?</td><td class="sentence">The data were too few to tell, so it was not run.</td><td class="stand">not run</td></tr>
+</tbody></table>
+<h2>Experiments</h2>
+<p><a href="experiments/omega/cafe.html">A café next door bids for the bread</a>: Raise what the café pays, and see when each shop stops selling to you.</p>
+<iframe src="experiments/omega/cafe.html" title="A café next door bids for the bread"></iframe>
+<p class="turn">
+<a href="theta.html">5 Theta</a>
+<a href="spread.html">7 Spread</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Existence · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html" aria-current="page"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html" aria-current="page"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">1</span>Existence</h1>
+<p class="say">I exist, so existence exists.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>axioms</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-12-28</td></tr>
+<tr><th scope="row">Rests on</th><td>nothing</td></tr>
+<tr><th scope="row">Used by</th><td>nothing yet</td></tr>
+<tr><th scope="row">Proof</th><td>some steps are proved in Lean</td></tr>
+</table>
+<table class="parts">
+<tr><th scope="row">Axiom 1</th><td>I exist.</td></tr>
+<tr><th scope="row">Axiom 2</th><td>Existence is a whole: whatever exists is in it, and whatever doesn’t, isn’t.</td></tr>
+<tr><th scope="row">Axiom 3</th><td>A thing is in it or it isn’t, never partly.</td></tr>
+<tr><th scope="row">So</th><td>Existence exists. I exist (1), so I am in the whole (2), so it isn’t empty.</td></tr>
+<tr><th scope="row">So</th><td>There is only one: two wholes with the same things in them would be the same.</td></tr>
+</table>
+<div class="drawing"><img src="existence.svg" width="720" height="440" alt="Drawing: Existence"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>A rock is in. So is the number 7. The idea of a unicorn is in; the animal isn’t.</td></tr>
+<tr><th scope="row">Why believe it</th><td>I know that I exist by being it, not by evidence. If I exist, there is something I am part of. That is existence.</td></tr>
+<tr><th scope="row">Best objection</th><td>Take a pile of sand away grain by grain. Isn’t it partly a pile for a while? No: the word “pile” is loose. Each grain is still there or not.</td></tr>
+<tr><th scope="row">Drop it if</th><td>something can exist partly, and isn’t just loosely described.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 4 automatic tests. Nothing has been tested against the world yet.</p>
+<h2>Experiments</h2>
+<p><a href="experiments/existence/is_it_in.html">Is it in?</a>: Say what exists and what doesn&#39;t, then compare. Does it help if everyone believes in it?</p>
+<iframe src="experiments/existence/is_it_in.html" title="Is it in?"></iframe>
+<p class="turn">
+<span></span>
+<a href="ends.html">2 Ends</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

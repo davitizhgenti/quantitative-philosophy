@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routes · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html" aria-current="page"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html" aria-current="page"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">3</span>Routes</h1>
+<p class="say">Everything else is valued as a way to get what the end needs, and there are usually several ways.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>definition</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-11-20</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="ends.html">Ends</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="switch_price.html">Switch price</a></td></tr>
+</table>
+<div class="drawing"><img src="routes.svg" width="720" height="440" alt="Drawing: Routes"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>You need 100 loaves. Shop A sells up to 60 at 1.50, Shop B up to 40 at 1.80, and baking at home costs 2.00. You buy 60 and 40.</td></tr>
+<tr><th scope="row">Why believe it</th><td>This is how choices look from inside: not “what is bread worth?” but “how else could I get it?”</td></tr>
+<tr><th scope="row">Best objection</th><td>Price isn’t everything. So the cost of a route also counts risk: its price, plus how often it fails times what a missed loaf is worth to you now.</td></tr>
+<tr><th scope="row">Drop it if</th><td>valuers often keep to a dearer route that is no safer, with nothing else to explain it.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 4 automatic tests. Against the world:</p>
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>58</td><td>Do US power stations switch from coal to gas sharply where the two cost the same?</td><td class="sentence">The share of gas falls smoothly, with no sharp step. It does cross one half where the costs are equal, but that was not the rule we set.</td><td class="stand">failed</td></tr>
+<tr><td>59</td><td>Does a plant that can burn coal or gas burn the cheaper one?</td><td class="sentence">It did in 84% of plant-months. But plants went half and half only when gas was about 27% cheaper, not at equal cost.</td><td class="stand">failed narrowly</td></tr>
+<tr><td>60</td><td>Does counting each fuel’s price risk explain that gap?</td><td class="sentence">Partly. The halfway point moved from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.41</mn></mrow></math> to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.22</mn></mrow></math>, and the rule needed <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>0.20</mn></mrow></math> or closer.</td><td class="stand">failed narrowly</td></tr>
+<tr><td>61</td><td>Do plants whose gas can be cut off need a bigger discount on gas?</td><td class="sentence">The rule could not be met: those plants never reached half gas. They did use less gas at every cost.</td><td class="stand">failed</td></tr>
+<tr><td>62</td><td>Does the same plant use more gas when its supply is firm?</td><td class="sentence">Only 14 plants had both kinds of contract, and we needed 25.</td><td class="stand">inconclusive</td></tr>
+</tbody></table>
+<h2>Experiments</h2>
+<p><a href="experiments/routes/risky_shop.html">A shop that sometimes fails</a>: Shop A is the cheapest, but it may not have your bread. See when that is worth avoiding.</p>
+<iframe src="experiments/routes/risky_shop.html" title="A shop that sometimes fails"></iframe>
+<p class="turn">
+<a href="ends.html">2 Ends</a>
+<a href="switch_price.html">4 Switch price</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

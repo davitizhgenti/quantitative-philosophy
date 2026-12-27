@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch price · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html" aria-current="page"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html" aria-current="page"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">4</span>Switch price</h1>
+<p class="say">Every route has a price <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>p</mi><mtext>*</mtext></mrow></mrow></math> at which you would leave it, or start using it.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>derived</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-12-27</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="routes.html">Routes</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="theta.html">Theta</a>, <a href="omega.html">Omega</a>, <a href="chains.html">Chains</a></td></tr>
+<tr><th scope="row">Proof</th><td>one step is proved in Lean</td></tr>
+</table>
+<div class="drawing"><img src="switch_price.svg" width="720" height="440" alt="Drawing: Switch price"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>Take Shop A away. You would need home baking, at 2.00, for the last loaves. So you would leave Shop A at 2.00. Baking replaces Shop B’s loaves, so you would start baking at 1.80.</td></tr>
+<tr><th scope="row">Why believe it</th><td>It is proved: as a route gets dearer, you never use more of it. So there is one point where you stop.</td></tr>
+<tr><th scope="row">Best objection</th><td>This is old. Hicks called it the virtual price. True, and it is used here because it is solid.</td></tr>
+<tr><th scope="row">Drop it if</th><td>the proof is wrong, or valuers use more of a route because it got dearer.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 6 automatic tests. Against the world:</p>
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>54</td><td>Does an oil priced above its substitutes return faster than one priced below?</td><td class="sentence">The opposite: the return is faster from below, and none of the six oils went the predicted way.</td><td class="stand">failed</td></tr>
+<tr><td>63</td><td>Does a price stay near its replacement where the way to it is open?</td><td class="sentence">Four of five rules held. When two coin trusts opened, their discounts closed from 40% and 15% to 0.5%. The fifth rule missed (0.395, needed 0.5).</td><td class="stand">failed narrowly</td></tr>
+</tbody></table>
+<h2>Experiments</h2>
+<p><a href="experiments/switch_price/leaving.html">Raise the price until you leave</a>: You buy the same from Shop A until one exact price. Then give Shop B more bread and watch that price move.</p>
+<iframe src="experiments/switch_price/leaving.html" title="Raise the price until you leave"></iframe>
+<p class="turn">
+<a href="routes.html">3 Routes</a>
+<a href="theta.html">5 Theta</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

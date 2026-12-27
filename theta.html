@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theta · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html" aria-current="page"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html" aria-current="page"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">5</span>Theta</h1>
+<p class="say"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo>&#x0002F;</mo><mrow><mi>p</mi><mtext>*</mtext></mrow></mrow></math> says how far you are from switching.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>definition</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-12-27</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="switch_price.html">Switch price</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="spread.html">Spread</a></td></tr>
+<tr><th scope="row">Proof</th><td>one step is proved in Lean</td></tr>
+</table>
+<div class="drawing"><img src="theta.svg" width="720" height="440" alt="Drawing: Theta"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>Shop A charges 1.50 and you would leave at 2.00, so <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1.50</mn><mo>&#x0002F;</mo><mn>2.00</mn><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math>. Home baking has <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>0.11</mn></mrow></math>: you don’t use it yet. If nothing could replace a route, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>.</td></tr>
+<tr><th scope="row">Why believe it</th><td>One number covers routes you use (above 0) and routes you don’t (below 0). It has no currency, so it compares a person, a power plant and a cell.</td></tr>
+<tr><th scope="row">Best objection</th><td>It is a definition, so no data can prove it. It earns its place only if it makes later ideas simpler.</td></tr>
+<tr><th scope="row">Drop it if</th><td>two valuers with the same <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> keep behaving differently when prices change.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 5 automatic tests. Against the world:</p>
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>44</td><td>Do fish with no other cleaner put up with more bites?</td><td class="sentence">They did, about three times as many, but with only 7 such species it could be chance (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.055</mn></mrow></math>).</td><td class="stand">failed</td></tr>
+<tr><td>53</td><td>After half the cleaners are removed, do fish with a higher <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> pay more?</td><td class="sentence">The direction was right, but it could be chance (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.11</mn></mrow></math>). For half the species <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> was badly measured.</td><td class="stand">failed</td></tr>
+</tbody></table>
+<h2>Experiments</h2>
+<p><a href="experiments/theta/prices.html">Move the prices</a>: Change one price and all three θ can change.</p>
+<iframe src="experiments/theta/prices.html" title="Move the prices"></iframe>
+<p class="turn">
+<a href="switch_price.html">4 Switch price</a>
+<a href="omega.html">6 Omega</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

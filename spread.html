@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html" aria-current="page"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html" aria-current="page"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">7</span>Spread</h1>
+<p class="say">Buyers differ, so a market is a spread of switch prices, not one number.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>derived</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-11-20</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="theta.html">Theta</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="price.html">Price</a></td></tr>
+</table>
+<div class="drawing"><img src="spread.svg" width="720" height="440" alt="Drawing: Spread"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>Eight people could buy at 1.50. Your switch price is 2.00, because baking costs you that. Someone with a cheap oven has 1.10. The five above 1.50 buy, and the three below don’t.</td></tr>
+<tr><th scope="row">Why believe it</th><td>Each buyer decides alone, by comparing the price with their own <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi>p</mi><mtext>*</mtext></mrow></mrow></math>. Counting them gives the market. A small rise loses only buyers with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> near 0.</td></tr>
+<tr><th scope="row">Best objection</th><td>This is the demand curve, which is old. True. What it adds is the reason for the curve: each step is one buyer’s next best way.</td></tr>
+<tr><th scope="row">Drop it if</th><td>people with very different other ways keep leaving at the same price.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 5 automatic tests. Against the world:</p>
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>46</td><td>When prices fall, do buyers thin out more for Bitcoin than for a gold token?</td><td class="sentence">No clear difference (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.43</mn></mrow></math>).</td><td class="stand">failed</td></tr>
+<tr><td>47</td><td>Does the list of posted orders show how far a big sale moves the price?</td><td class="sentence">Hardly: the match was 0.06 for Bitcoin and 0.36 for the gold token, and we needed 0.6.</td><td class="stand">failed</td></tr>
+<tr><td>49</td><td>The same as 46, with a longer record?</td><td class="sentence">The gap was there, but Bitcoin’s own thinning could be chance (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.087</mn></mrow></math>).</td><td class="stand">failed</td></tr>
+<tr><td>56</td><td>Does the posted list work better if part of it is not trusted?</td><td class="sentence">A little better, still far too weak (0.18, needed 0.5).</td><td class="stand">failed</td></tr>
+<tr><td>57</td><td>Are orders that stay posted a better guide?</td><td class="sentence">No, worse than the latest list (0.25 against 0.33).</td><td class="stand">failed</td></tr>
+</tbody></table>
+<h2>Experiments</h2>
+<p><a href="experiments/spread/alike.html">What if all buyers were the same?</a>: Make the buyers more alike, and see what a small rise in price does.</p>
+<iframe src="experiments/spread/alike.html" title="What if all buyers were the same?"></iframe>
+<p class="turn">
+<a href="omega.html">6 Omega</a>
+<a href="price.html">8 Price</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

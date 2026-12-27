@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ends · Value and price, in small ideas</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html" aria-current="page"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Value and price, in small ideas</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html" aria-current="page"><span>2</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>3</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>4</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>5</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>6</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="part">Markets</p>
+<ul>
+<li><a href="spread.html"><span>7</span><span>Spread</span><span></span></a></li>
+<li><a href="price.html"><span>8</span><span>Price</span><span></span></a></li>
+<li><a href="chains.html"><span>9</span><span>Chains</span><span></span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">2</span>Ends</h1>
+<p class="say">A valuer has something it values for itself. Here, that is staying alive.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>assumption</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2026-11-20</td></tr>
+<tr><th scope="row">Rests on</th><td>nothing</td></tr>
+<tr><th scope="row">Used by</th><td><a href="routes.html">Routes</a></td></tr>
+</table>
+<div class="drawing"><img src="ends.svg" width="720" height="440" alt="Drawing: Ends"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>You value wheat for bread, bread for eating, and eating for staying alive. The chain stops there.</td></tr>
+<tr><th scope="row">Why believe it</th><td>Without an end, “why do you want it?” never gets a last answer, and nothing in the chain has value.</td></tr>
+<tr><th scope="row">Best objection</th><td>People have other ends. A soldier may die for a country. True: staying alive is this model’s choice, not a claim about everyone. Another end changes the values below it, not how they are worked out.</td></tr>
+<tr><th scope="row">Drop it if</th><td>we can value things without ever naming what they are for.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 4 automatic tests. Nothing has been tested against the world yet.</p>
+<h2>Experiments</h2>
+<p><a href="experiments/ends/without_the_end.html">Take the end away</a>: Tick what is valued for itself, and see what else gets value from it.</p>
+<iframe src="experiments/ends/without_the_end.html" title="Take the end away"></iframe>
+<p class="turn">
+<a href="existence.html">1 Existence</a>
+<a href="routes.html">3 Routes</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>
