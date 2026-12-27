@@ -1,0 +1,33 @@
+name: kind
+<span class="tag">{{ obj.attributes.kind }}</span>
+
+name: standing
+{% set now = obj.now %}
+<span class="tag standing-{{ now | replace(' ', '-') }}">{{ now }}{% if now == obj.attributes.standing %}, {{ obj.attributes.date }}{% endif %}</span>
+
+name: lean
+<span class="tag" title="{{ obj.attributes.name }}">a step is proved in Lean</span>
+
+name: picture
+<img class="picture" src="ideas/{{ obj.attributes.idea }}/picture.svg" alt="Drawing for the idea {{ obj.attributes.idea }}">
+
+name: widget
+<iframe class="widget" src="ideas/{{ obj.attributes.idea }}/widget.html" title="Try it: {{ obj.attributes.idea }}" loading="lazy"></iframe>
+
+name: maplink
+<a href="dep_graph_document.html"><b>See the map of ideas</b></a>.
+
+name: say
+<div class="say">{{ obj }}</div>
+
+name: example
+<div class="part"><b>Example.</b> {{ obj }}</div>
+
+name: why
+<div class="part"><b>Why believe it.</b> {{ obj }}</div>
+
+name: objection
+<div class="part"><b>Best objection.</b> {{ obj }}</div>
+
+name: dropif
+<div class="part"><b>Drop it if</b> {{ obj }}</div>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it: θ</title>
+<style>
+  body { font: 15px system-ui, sans-serif; color: #191919; background: #fff; margin: 0; padding: 14px 16px; }
+  h1 { font-size: 16px; margin: 0 0 10px; }
+  .row { display: grid; grid-template-columns: 110px 1fr 46px 84px; gap: 10px; align-items: center; margin: 6px 0; }
+  .row b { text-align: right; font-variant-numeric: tabular-nums; }
+  .row span:last-child { font-variant-numeric: tabular-nums; }
+  input { width: 100%; accent-color: #257de0; }
+  svg { width: 100%; display: block; margin-top: 6px; }
+  text { font: 12px system-ui, sans-serif; fill: #191919; text-anchor: middle; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr 46px 84px; } .row input { grid-column: 1 / -1; grid-row: 2; } text { font-size: 19px; } }
+  #words { color: #666; margin: 8px 0 0; min-height: 2.6em; }
+</style>
+<h1>Move the prices and watch θ. You need 100 loaves.</h1>
+<div id="rows"></div>
+<svg id="pic" viewBox="0 0 600 290" role="img" aria-label="Prices, switch prices and theta for the three routes"></svg>
+<p id="words" aria-live="polite"></p>
+
+<script id="model">
+// The same formula as model.py; test_model.py checks that they agree.
+const NEED = 100, MOST = [60, 40, Infinity];
+function mix(prices, without = -1) {
+  const take = [0, 0, 0]; let left = NEED;
+  for (const i of [0, 1, 2].filter(i => i !== without).sort((a, b) => prices[a] - prices[b])) {
+    take[i] = Math.min(MOST[i], left); left -= take[i];
+  }
+  return left > 0 ? null : take;
+}
+function thetas(prices) {
+  const now = mix(prices);
+  return prices.map((p, i) => {
+    const other = mix(prices, i);
+    const pstar = other === null ? Infinity : Math.max(...prices.filter((_, j) => other[j] > 0));
+    return { take: now[i], pstar, theta: 1 - p / pstar };
+  });
+}
+</script>
+<script>
+const NAMES = ["Shop A", "Shop B", "Bake at home"], START = [1.5, 1.8, 2.0], BOX = [[45, 220], [269, 146], [419, 175]];
+const rows = document.getElementById("rows"), y = p => 262 - p * 72, num = x => x.toFixed(2).replace("-", "−");
+rows.innerHTML = NAMES.map((n, i) => `<div class="row"><label for="s${i}">${n}</label><input id="s${i}" type="range" min="0.5" max="3" step="0.05" value="${START[i]}"><b></b><span></span></div>`).join("");
+const sliders = [...rows.querySelectorAll("input")];
+function show() {
+  const prices = sliders.map(s => +s.value), r = thetas(prices);
+  let out = `<line x1="40" x2="598" y1="262" y2="262" stroke="#c9c9c9"/>`;
+  r.forEach((v, i) => {
+    const [x, w] = BOX[i], mid = x + w / 2, used = v.take > 0, row = rows.children[i];
+    row.children[2].textContent = num(prices[i]); row.children[3].textContent = "θ = " + num(v.theta);
+    out += `<rect x="${x}" width="${w}" y="${y(prices[i])}" height="${262 - y(prices[i])}" rx="3" fill="${used ? "#e4e4e4" : "#fff"}" stroke="#a8a8a8" stroke-width="1.5" ${used ? "" : 'stroke-dasharray="5 4"'}/>`;
+    if (isFinite(v.pstar)) {
+      const a = y(prices[i]), b = y(v.pstar), d = Math.sign(b - a);
+      out += `<line x1="${x + 8}" x2="${x + w - 8}" y1="${b}" y2="${b}" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>`;
+      if (Math.abs(b - a) > 9) out += `<line x1="${mid}" x2="${mid}" y1="${a}" y2="${b - 7 * d}" stroke="#257de0" stroke-width="2.5"/><path d="M${mid - 5} ${b - 9 * d}L${mid + 5} ${b - 9 * d}L${mid} ${b}Z" fill="#257de0"/>`;
+    }
+    out += `<text x="${mid}" y="${Math.min(y(prices[i]), isFinite(v.pstar) ? y(v.pstar) : 999) - 9}">θ = ${num(v.theta)}</text>`;
+    out += `<text x="${mid}" y="252">${used ? "buy " + v.take : "not used"}</text><text x="${mid}" y="281">${NAMES[i]}</text>`;
+  });
+  document.getElementById("pic").innerHTML = out;
+  const a = r[0];
+  document.getElementById("words").textContent = a.theta > 0.001 ? `Blue bars are switch prices. You would leave Shop A at ${num(a.pstar)}.`
+    : a.theta < -0.001 ? `Blue bars are switch prices. Shop A is too dear: you would come back at ${num(a.pstar)}.` : "Blue bars are switch prices. Shop A is exactly at its switch price, so you don't mind either way.";
+}
+sliders.forEach(s => s.addEventListener("input", show)); show();
+</script>
+</html>

@@ -1,0 +1,19 @@
+% Print version of the card commands. The web version is tools/cards/Packages/cards.py.
+\ProvidesPackage{cards}
+\RequirePackage[margin=2.6cm]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\newcommand{\kind}[1]{\textsc{#1}}
+\newcommand{\standing}[2]{\ \textcolor{gray}{(#1, #2)}}
+\newcommand{\uses}[1]{\ \textcolor{gray}{\small rests on \textit{#1}}}
+\newcommand{\lean}[1]{\ \textcolor{gray}{\small a step is proved in Lean}}
+\newcommand{\say}[1]{\par\smallskip{\large\upshape #1}\par}
+\newcommand{\picture}[1]{\begin{center}\includegraphics[width=.78\linewidth]{ideas/#1/picture.pdf}\end{center}}
+\newcommand{\widget}[1]{}
+\newcommand{\maplink}{}
+\newcommand{\essay}[1]{\par\input{ideas/#1/essay}}
+\newcommand{\cardpart}[2]{\par\smallskip{\upshape\textbf{#1} #2}\par}
+\newcommand{\example}[1]{\cardpart{Example.}{#1}}
+\newcommand{\why}[1]{\cardpart{Why believe it.}{#1}}
+\newcommand{\objection}[1]{\cardpart{Best objection.}{#1}}
+\newcommand{\dropif}[1]{\cardpart{Drop it if}{#1}}

@@ -1,0 +1,5 @@
+name = "QuantPhilosophy"
+defaultTargets = ["QuantPhilosophy"]
+
+[[lean_lib]]
+name = "QuantPhilosophy"

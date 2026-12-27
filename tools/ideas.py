@@ -1,0 +1,128 @@
+"""Reads the cards and keeps the theory small and honest.
+
+  python -m tools.ideas check            check every rule
+  python -m tools.ideas detach theta     what would fall if this idea went (changes nothing)
+  python -m tools.ideas readme           rewrite README.md from the cards
+"""
+import re, sys
+from pathlib import Path
+from typing import Literal
+import networkx as nx
+from pydantic import BaseModel, Field
+
+ROOT = Path(__file__).resolve().parent.parent
+MAX_IDEAS, MAX_WORDS, MAX_USES = 10, 150, 3
+COLOURS = {"agreed": "#cce3fd", "proposed": "#ffffff", "needs rethinking": "#ffd9c2", "rejected": "#e6e6e6"}
+
+class Idea(BaseModel):
+    label: str
+    title: str
+    kind: Literal["assumption", "definition", "derived", "bet"]
+    standing: Literal["agreed", "proposed", "rejected"]
+    date: str = Field(pattern=r"^\d{4}-\d\d-\d\d$")
+    uses: list[str] = Field(max_length=MAX_USES)
+    lean: list[str]
+    say: str = Field(min_length=1)
+    parts: dict[str, str]
+    words: int = Field(le=MAX_WORDS)
+
+    @property
+    def folder(self): return self.label.replace("-", "_")
+
+def argument(tex, command, nth=1):
+    """The nth {argument} of \\command, braces balanced, or None."""
+    m = re.search(rf"\\{command}(?=\{{)", tex)
+    if not m: return None
+    i = m.end()
+    for _ in range(nth):
+        depth, start = 0, i
+        while True:
+            depth += {"{": 1, "}": -1}.get(tex[i], 0); i += 1
+            if depth == 0: break
+    return tex[start + 1:i - 1]
+
+def names(text): return [x.strip() for x in (text or "").split(",") if x.strip()]
+
+def parse(tex):
+    tex = re.sub(r"(?<!\\)%.*", "", tex)
+    parts = {p: argument(tex, p) or "" for p in ("example", "why", "objection", "dropif")}
+    say = argument(tex, "say") or ""
+    return Idea(label=argument(tex, "label") or "", title=re.search(r"\\begin\{idea\}\[(.*?)\]", tex)[1], kind=argument(tex, "kind"),
+                standing=argument(tex, "standing"), date=argument(tex, "standing", 2), uses=names(argument(tex, "uses")),
+                lean=names(argument(tex, "lean")), say=say, parts=parts, words=len(" ".join([say, *parts.values()]).split()))
+
+def load(root=ROOT):
+    """The ideas in theory.tex, in reading order."""
+    lines = re.findall(r"^\\input\{ideas/(\w+)/idea\.tex\}", (root / "theory.tex").read_text(), re.M)
+    return [parse((root / "ideas" / f / "idea.tex").read_text()) for f in lines]
+
+def graph(ideas):
+    """An arrow from each idea to the ones that rest on it."""
+    g = nx.DiGraph()
+    g.add_nodes_from(i.label for i in ideas)
+    g.add_edges_from((u, i.label) for i in ideas for u in i.uses)
+    return g
+
+def falls(ideas, label): return nx.descendants(graph(ideas), label)
+
+def standings(ideas):
+    """What you said about each idea, except that whatever rests on a rejected one needs rethinking."""
+    shaken = set().union(*(falls(ideas, i.label) for i in ideas if i.standing == "rejected"))
+    return {i.label: "needs rethinking" if i.label in shaken and i.standing != "rejected" else i.standing for i in ideas}
+
+def problems(ideas, root=ROOT):
+    out, seen = [], set()
+    if len(ideas) > MAX_IDEAS: out.append(f"{len(ideas)} ideas; the limit is {MAX_IDEAS}. Merge, replace or move one to bench/.")
+    for i in ideas:
+        if i.label in seen: out.append(f"{i.label}: used twice")
+        for u in i.uses:
+            if u not in seen: out.append(f"{i.label}: rests on '{u}', which does not come before it")
+        for name, text in i.parts.items():
+            if not text.strip(): out.append(f"{i.label}: \\{name} is missing")
+        for f in ("model.py", "test_model.py", "picture.py"):
+            if not (root / "ideas" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
+        seen.add(i.label)
+    if not nx.is_directed_acyclic_graph(graph(ideas)): out.append("the ideas go round in a circle")
+    return out
+
+def readme(ideas):
+    now, last = standings(ideas), ideas[-1]
+    css = {"agreed": "fill:#cce3fd", "proposed": "fill:#fff,stroke-dasharray:4", "needs rethinking": "fill:#ffd9c2", "rejected": "fill:#e6e6e6"}
+    node = lambda i: f'  i_{i.folder}["{i.title}"]:::{now[i.label].replace(" ", "_")}'
+    lines = ["<!-- Written by `make readme` from the cards. Edit ideas/*/idea.tex instead. -->", "# Value and price, in small ideas", "",
+             "A theory of why things have value and how that becomes a price. Each idea fits on one card, adds one thing to the same drawing, and can be removed on its own.", "",
+             "```mermaid", "flowchart LR", *map(node, ideas), *(f"  i_{u.replace('-', '_')} --> i_{i.folder}" for i in ideas for u in i.uses),
+             *(f"  classDef {s.replace(' ', '_')} {c},color:#191919,stroke:#666" for s, c in css.items()), "```", "",
+             "| | Idea | In one sentence | Kind | Standing |", "|---|---|---|---|---|",
+             *(f"| {n} | [{i.title}](ideas/{i.folder}/idea.tex) | {i.say} | {i.kind} | {now[i.label]} |" for n, i in enumerate(ideas, 1)), "",
+             f"![The drawing so far](ideas/{last.folder}/picture.svg)", "",
+             "## Use it", "", "```", "make web      the theory as web pages, with a clickable map", "make show     open those pages on this computer",
+             "make pdf      the theory as one PDF", "make check    run every check", "make detach IDEA=theta    see what would fall without an idea", "```", "",
+             "## Attach something to an idea", "",
+             "Put the file in the idea's folder, then add one line to its `idea.tex`:", "",
+             "| Line | What it adds |", "|---|---|",
+             "| `\\picture{theta}` | the drawing made by `picture.py`, on the web and in the PDF |",
+             "| `\\widget{theta}` | `widget.html`, such as sliders or an animation; web only |",
+             "| `\\essay{theta}` | `essay.tex`, a longer text; web and PDF |", ""]
+    return "\n".join(lines)
+
+def main(argv):
+    ideas = load()
+    match argv:
+        case ["check"]:
+            bad = problems(ideas)
+            print("\n".join(bad) or f"{len(ideas)} ideas, all rules hold")
+            return bool(bad)
+        case ["detach", name]:
+            label = name.replace("_", "-")
+            if label not in {i.label for i in ideas}: print(f"no idea called {name}"); return 1
+            gone = falls(ideas, label)
+            print(f"Without '{label}' you would have to rethink: " + (", ".join(i.label for i in ideas if i.label in gone) or "nothing"))
+            print("Untouched: " + (", ".join(i.label for i in ideas if i.label not in gone | {label}) or "nothing"))
+        case ["readme"]: (ROOT / "README.md").write_text(readme(ideas))
+        case ["lean"]: print("import QuantPhilosophy\n" + "\n".join(f"#check @{d}\n#print axioms {d}" for i in ideas for d in i.lean))
+        case ["folders"]: print(" ".join(i.folder for i in ideas))
+        case _: print(__doc__); return 1
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
