@@ -11,8 +11,9 @@
 \AtBeginDocument{\color{text}\arrayrulecolor{grid}\setlength{\parindent}{0pt}}
 \newcommand{\heading}[1]{{\fontsize{20}{24}\selectfont #1\par}}
 \renewcommand{\maketitle}{\heading{Value and price, in small ideas}\medskip{\color{muted}Davit Zhgenti\par}}
-\renewcommand{\section}[1]{\par\ifnum\value{idea}>0\clearpage\else\bigskip\fi\heading{#1}\medskip}
-\AtBeginDocument{\renewenvironment{idea}[1][]{\clearpage\refstepcounter{idea}\heading{{\color{muted}\theidea}\hspace{.6em}#1}\smallskip}{\par}}
+\newif\ifnewpart                          % a part's first idea stays on the page with the part's name
+\renewcommand{\section}[1]{\par\ifnum\value{idea}>0\clearpage\else\bigskip\fi\heading{#1}\medskip\global\newparttrue}
+\AtBeginDocument{\renewenvironment{idea}[1][]{\ifnewpart\global\newpartfalse\else\clearpage\fi\refstepcounter{idea}\heading{{\color{muted}\theidea}\hspace{.6em}#1}\smallskip}{\par}}
 % Ruled rows: stacked one-row tables, so a long one can start on a new page.
 \newcommand{\ruled}[1]{\par\nointerlineskip\vspace{-\arrayrulewidth}#1\par}
 \newcommand{\row}[2]{\ruled{\renewcommand{\arraystretch}{1.35}\begin{tabular}{|>{\columncolor{stripe}\leavevmode\small\color{muted}}p{2.7cm}|p{\dimexpr\linewidth-2.7cm-4\tabcolsep-3\arrayrulewidth}|}\hline #1&#2\\\hline\end{tabular}}}
@@ -30,4 +31,4 @@
 \newcommand{\essay}[1]{\par\input{ideas/#1/essay}}
 \newcommand{\tests}[1]{\input{ideas/#1/tests/tests}\medskip}
 \newcommand{\test}[4]{\row{Test #1\newline #2}{#3\newline{\color{muted}#4}}}
-\newcommand{\experiment}[4]{\par{\color{muted}\small Experiment, on the web: #3. #4\par}}
+\newcommand{\experiment}[4]{\par{\color{muted}\small Experiment, on the web (#3): #4\par}}

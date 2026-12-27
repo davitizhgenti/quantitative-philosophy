@@ -25,6 +25,8 @@ nav li a:hover { background: var(--head); }
 nav li a span:first-child { width: 1ch; color: var(--muted); }
 nav li a span:last-child { margin-left: auto; font-size: 14px; line-height: 24px; color: var(--muted); }
 nav li a[aria-current], nav li a[aria-current] span { background: var(--accent); color: var(--page); }
+.part { padding: 16px 16px 4px; font-size: 14px; color: var(--muted); }
+tr.part th { padding: 8px 12px; background: var(--stripe); }
 .also { padding: 16px; display: flex; gap: 16px; font-size: 14px; }
 .menu { display: none; }
 
@@ -75,7 +77,8 @@ main > ul li + li { margin-top: 8px; }
 .try .num { text-align: right; width: 88px; }
 #rows .slide { width: 45%; }
 .try label { cursor: pointer; }
-.try input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; }
+.try [role=radiogroup] label { margin-right: 16px; white-space: nowrap; }
+.try :is([type=checkbox], [type=radio]) { accent-color: var(--accent); width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; }
 .try output, .try .words { display: block; border: 1px solid var(--line); border-top: 0; padding: 8px 12px; min-height: 41px; }
 input[type=range] { appearance: none; width: 100%; height: 24px; background: none; display: block; cursor: pointer; }
 input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--muted); }
@@ -98,6 +101,8 @@ input[type=range]::-moz-range-thumb { width: 12px; height: 24px; background: var
   .ideas thead, .tests thead { display: none; }
   .ideas tr, .tests tr { display: grid; grid-template-columns: 32px 1fr auto; border-bottom: 1px solid var(--grid); padding: 8px 12px; }
   .ideas td, .tests td, .tests td:nth-child(2), .tests .stand { border: 0; padding: 0; width: auto; }
+  .ideas tr.part { display: block; padding: 0; }
+  .ideas tr.part th { display: block; border: 0; }
   .ideas .sentence, .tests .sentence { grid-column: 2 / -1; }
   .tests .sentence { color: var(--muted); }
   .tests tr { grid-template-columns: 32px 1fr; }

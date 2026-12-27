@@ -1,7 +1,7 @@
 """The TeX really becomes web pages, with everything attached."""
 import re, shutil
 import pytest
-from tools.ideas import ROOT, falls, load
+from tools.ideas import ROOT, falls, load, parts
 from tools.site import build
 
 IDEAS = load()
@@ -39,6 +39,9 @@ def test_the_map_shows_what_rests_on_what(site):
     for svg in re.findall(r"<svg.*?</svg>", front, re.S):
         assert set(re.findall(r'href="(\w+)\.html"', svg)) == {i.folder for i in IDEAS}
         assert svg.count('class="edge"') == sum(len(i.uses) for i in IDEAS)
+
+def test_the_front_page_lists_the_parts_in_order(site):
+    assert re.findall(r'rowgroup">(.*?)</th>', site[1]["index.html"]) == [p for p, _ in parts(IDEAS)]
 
 def test_no_link_is_broken_and_nothing_is_loaded_from_elsewhere(site):
     out, web = site

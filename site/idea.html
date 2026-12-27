@@ -9,7 +9,7 @@
 <tr><th scope="row">Standing</th><td>{{ standing(now[idea.label]) }}{% if now[idea.label] == idea.standing %}, {{ idea.date }}{% endif %}</td></tr>
 <tr><th scope="row">Rests on</th><td>{{ links or 'nothing' }}</td></tr>
 <tr><th scope="row">Used by</th><td>{{ above or 'nothing yet' }}</td></tr>
-{% if idea.lean %}<tr><th scope="row">Proof</th><td>one step is proved in Lean</td></tr>{% endif %}
+{% if idea.lean %}<tr><th scope="row">Proof</th><td>{{ 'one step is' if idea.lean|length == 1 else 'some steps are' }} proved in Lean</td></tr>{% endif %}
 </table>
 {% if drawing %}<div class="drawing"><img src="{{ idea.folder }}.svg" width="720" height="440" alt="Drawing: {{ idea.title }}"></div>{% endif %}
 <table class="parts">

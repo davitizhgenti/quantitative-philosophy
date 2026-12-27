@@ -1,4 +1,4 @@
-% The whole theory. One \idea line per idea, in reading order. Remove a line and that idea is gone.
+% The whole theory. A \section for each part, and one \input line per idea, in reading order. Remove a line and that idea is gone.
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
@@ -10,14 +10,19 @@
 \date{}
 \begin{document}
 \maketitle
-\section{The ideas}
-Each idea adds one thing, shown in colour, to the same drawing. Grey is what you already know.
+Each idea adds one thing, shown in colour, to a shared drawing. Grey is what you already know.
 
+\section{Ground}
+\input{ideas/existence/idea.tex}
+
+\section{Value}
 \input{ideas/ends/idea.tex}
 \input{ideas/routes/idea.tex}
 \input{ideas/switch_price/idea.tex}
 \input{ideas/theta/idea.tex}
 \input{ideas/omega/idea.tex}
+
+\section{Markets}
 \input{ideas/spread/idea.tex}
 \input{ideas/price/idea.tex}
 \input{ideas/chains/idea.tex}

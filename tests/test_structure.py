@@ -1,7 +1,7 @@
 """The rules that keep the theory small and its ideas detachable."""
 import ast, re, shutil, subprocess, sys
 import networkx as nx, pytest
-from tools.ideas import ROOT, falls, graph, load, parse, problems, readme, standings
+from tools.ideas import ROOT, falls, graph, load, parse, parts, problems, readme, standings
 from tools.look import tokens
 
 IDEAS = load()
@@ -68,3 +68,9 @@ def test_circles_and_too_many_ideas_are_caught():
     x, y = parse(CARD % ("y", "s")), parse(CARD % ("x", "s")).model_copy(update={"label": "y"})
     assert any("circle" in p for p in problems([x, y]))
     assert any("limit" in p for p in problems([x] * 11))
+    ten = [x.model_copy(update={"part": p}) for p in ("A", "B") for _ in range(10)]
+    assert not any("limit" in p for p in problems(ten))              # ten in each part is fine
+
+def test_every_idea_stands_in_a_part():
+    assert all(i.part for i in IDEAS)
+    assert [i for _, some in parts(IDEAS) for _, i in some] == IDEAS

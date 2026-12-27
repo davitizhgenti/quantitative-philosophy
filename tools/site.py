@@ -8,7 +8,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from latex2mathml.converter import convert
 from markupsafe import Markup
 from pygraphviz import AGraph
-from tools.ideas import ROOT, load, standings, tally
+from tools.ideas import ROOT, load, parts as by_part, standings, tally
 from tools.look import tokens
 
 PARTS = {"example": "Example", "why": "Why believe it", "objection": "Best objection", "dropif": "Drop it if"}
@@ -52,7 +52,7 @@ def build(out, root=ROOT):
     text = read(root)
     title = re.search(r"<title>(.*?)</title>", text)[1]
     page = lambda name, template, **k: (out / name).write_text(env.get_template(template).render(
-        **{"title": title, "ideas": ideas, "now": now, "here": None, "heading": None, **k}))
+        **{"title": title, "ideas": ideas, "by_part": by_part(ideas), "now": now, "here": None, "heading": None, **k}))
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
     says = {}
     for number, idea in enumerate(ideas, 1):

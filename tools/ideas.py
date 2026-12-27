@@ -16,6 +16,7 @@ VERDICTS = ("passed", "failed", "failed narrowly", "inconclusive", "not run")
 class Idea(BaseModel):
     label: str
     title: str
+    part: str = ""                                       # the \section of theory.tex it stands in
     kind: Literal["assumption", "definition", "derived", "bet"]
     standing: Literal["agreed", "proposed", "rejected"]
     date: str = Field(pattern=r"^\d{4}-\d\d-\d\d$")
@@ -55,14 +56,22 @@ def parse(tex):
 
 def load(root=ROOT):
     """The ideas in theory.tex, in reading order."""
-    lines = re.findall(r"^\\input\{ideas/(\w+)/idea\.tex\}", (root / "theory.tex").read_text(), re.M)
-    ideas = [parse((root / "ideas" / f / "idea.tex").read_text()) for f in lines]
+    ideas, part = [], ""
+    for section, folder in re.findall(r"^\\section\{(.*?)\}|^\\input\{ideas/(\w+)/idea\.tex\}", (root / "theory.tex").read_text(), re.M):
+        if section: part = section
+        else: ideas.append(parse((root / "ideas" / folder / "idea.tex").read_text()).model_copy(update={"part": part}))
     for i in ideas:
         rows = re.findall(r"^\\test\{(\d+)\}\{(.*?)\}", (root / "ideas" / i.folder / "tests/tests.tex").read_text(), re.M)
         for n, verdict in rows:
             if verdict not in VERDICTS: raise ValueError(f"{i.label}: test {n} says '{verdict}', which is not one of {VERDICTS}")
         i.tests = [(int(n), v) for n, v in rows]
     return ideas
+
+def parts(ideas):
+    """[(part, [(number, idea), ...]), ...] in reading order."""
+    out = {}
+    for n, i in enumerate(ideas, 1): out.setdefault(i.part, []).append((n, i))
+    return list(out.items())
 
 def tally(idea):
     """How its tests against the world went, in a few words."""
@@ -85,7 +94,8 @@ def standings(ideas):
 
 def problems(ideas, root=ROOT):
     out, seen = [], set()
-    if len(ideas) > MAX_IDEAS: out.append(f"{len(ideas)} ideas; the limit is {MAX_IDEAS}. Merge, replace or remove one.")
+    for part, some in parts(ideas):
+        if len(some) > MAX_IDEAS: out.append(f"{part}: {len(some)} ideas; the limit for one part is {MAX_IDEAS}. Merge, replace or remove one.")
     for i in ideas:
         if i.label in seen: out.append(f"{i.label}: used twice")
         for u in i.uses:
@@ -105,11 +115,11 @@ def readme(ideas):
     css = {"agreed": f"stroke:{c['text']}", "proposed": f"stroke:{c['text']},stroke-dasharray:4", "needs rethinking": f"stroke:{c['warning']},stroke-width:3px", "rejected": f"stroke:{c['line']}"}
     node = lambda i: f'  i_{i.folder}["{i.title}"]:::{now[i.label].replace(" ", "_")}'
     lines = ["<!-- Written by `make readme` from the cards. Edit ideas/*/idea.tex instead. -->", "# Value and price, in small ideas", "",
-             "A theory of why things have value and how that becomes a price. Each idea has one page, adds one thing to the same drawing, and can be removed on its own.", "",
+             "A theory of why things have value and how that becomes a price. Each idea has one page, adds one thing to a shared drawing, and can be removed on its own.", "",
              "```mermaid", "flowchart LR", *map(node, ideas), *(f"  i_{u.replace('-', '_')} --> i_{i.folder}" for i in ideas for u in i.uses),
              *(f"  classDef {s.replace(' ', '_')} fill:{c['page']},color:{c['text']},{x}" for s, x in css.items()), "```", "",
-             "| | Idea | In one sentence | Standing | Tests against the world |", "|---|---|---|---|---|",
-             *(f"| {n} | [{i.title}](ideas/{i.folder}/idea.tex) | {i.say} | {now[i.label]} | {tally(i)} |" for n, i in enumerate(ideas, 1)), "",
+             *(line for part, some in parts(ideas) for line in (f"## {part}", "", "| | Idea | In one sentence | Standing | Tests against the world |", "|---|---|---|---|---|",
+               *(f"| {n} | [{i.title}](ideas/{i.folder}/idea.tex) | {i.say} | {now[i.label]} | {tally(i)} |" for n, i in some), "")),
              "## The drawing, one idea at a time", "", "Petrol is new. Grey is what you already know.", "", "| | |", "|---|---|",
              *("| " + " | ".join(f"![{i.title}](ideas/{i.folder}/picture.svg)" for i in ideas[n:n + 2]) + " |" for n in range(0, len(ideas), 2)), "",
              "## Use it", "", "```", "make web      the theory as web pages, with a clickable map", "make show     open those pages on this computer",

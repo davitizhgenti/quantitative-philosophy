@@ -1,10 +1,11 @@
 <!-- Written by `make readme` from the cards. Edit ideas/*/idea.tex instead. -->
 # Value and price, in small ideas
 
-A theory of why things have value and how that becomes a price. Each idea has one page, adds one thing to the same drawing, and can be removed on its own.
+A theory of why things have value and how that becomes a price. Each idea has one page, adds one thing to a shared drawing, and can be removed on its own.
 
 ```mermaid
 flowchart LR
+  i_existence["Existence"]:::proposed
   i_ends["Ends"]:::agreed
   i_routes["Routes"]:::agreed
   i_switch_price["Switch price"]:::agreed
@@ -27,16 +28,29 @@ flowchart LR
   classDef rejected fill:#ffffff,color:#16191a,stroke:#c6cccd
 ```
 
+## Ground
+
 | | Idea | In one sentence | Standing | Tests against the world |
 |---|---|---|---|---|
-| 1 | [Ends](ideas/ends/idea.tex) | A valuer has something it values for itself. Here, that is staying alive. | agreed | none yet |
-| 2 | [Routes](ideas/routes/idea.tex) | Everything else is valued as a way to get what the end needs, and there are usually several ways. | agreed | 0 of 5 passed |
-| 3 | [Switch price](ideas/switch_price/idea.tex) | Every route has a price $p^*$ at which you would leave it, or start using it. | agreed | 0 of 2 passed |
-| 4 | [Theta](ideas/theta/idea.tex) | $\theta = 1 - p/p^*$ says how far you are from switching. | agreed | 0 of 2 passed |
-| 5 | [Omega](ideas/omega/idea.tex) | The seller has a switch price too. $\omega = 1 - r^*/r$ says how far it is from dropping you. | proposed | 0 of 3 passed |
-| 6 | [Spread](ideas/spread/idea.tex) | Buyers differ, so a market is a spread of switch prices, not one number. | agreed | 0 of 5 passed |
-| 7 | [Price](ideas/price/idea.tex) | A price has to fall between what buyers would pay and what sellers would take. Where in between is open. | agreed | 0 of 5 passed |
-| 8 | [Chains](ideas/chains/idea.tex) | A change passes along a chain until some valuer switches route. | agreed | 0 of 4 passed |
+| 1 | [Existence](ideas/existence/idea.tex) | Everything there is belongs to one whole. A thing is in it or it isn't, never partly. | proposed | none yet |
+
+## Value
+
+| | Idea | In one sentence | Standing | Tests against the world |
+|---|---|---|---|---|
+| 2 | [Ends](ideas/ends/idea.tex) | A valuer has something it values for itself. Here, that is staying alive. | agreed | none yet |
+| 3 | [Routes](ideas/routes/idea.tex) | Everything else is valued as a way to get what the end needs, and there are usually several ways. | agreed | 0 of 5 passed |
+| 4 | [Switch price](ideas/switch_price/idea.tex) | Every route has a price $p^*$ at which you would leave it, or start using it. | agreed | 0 of 2 passed |
+| 5 | [Theta](ideas/theta/idea.tex) | $\theta = 1 - p/p^*$ says how far you are from switching. | agreed | 0 of 2 passed |
+| 6 | [Omega](ideas/omega/idea.tex) | The seller has a switch price too. $\omega = 1 - r^*/r$ says how far it is from dropping you. | proposed | 0 of 3 passed |
+
+## Markets
+
+| | Idea | In one sentence | Standing | Tests against the world |
+|---|---|---|---|---|
+| 7 | [Spread](ideas/spread/idea.tex) | Buyers differ, so a market is a spread of switch prices, not one number. | agreed | 0 of 5 passed |
+| 8 | [Price](ideas/price/idea.tex) | A price has to fall between what buyers would pay and what sellers would take. Where in between is open. | agreed | 0 of 5 passed |
+| 9 | [Chains](ideas/chains/idea.tex) | A change passes along a chain until some valuer switches route. | agreed | 0 of 4 passed |
 
 ## The drawing, one idea at a time
 
@@ -44,10 +58,11 @@ Petrol is new. Grey is what you already know.
 
 | | |
 |---|---|
-| ![Ends](ideas/ends/picture.svg) | ![Routes](ideas/routes/picture.svg) |
-| ![Switch price](ideas/switch_price/picture.svg) | ![Theta](ideas/theta/picture.svg) |
-| ![Omega](ideas/omega/picture.svg) | ![Spread](ideas/spread/picture.svg) |
-| ![Price](ideas/price/picture.svg) | ![Chains](ideas/chains/picture.svg) |
+| ![Existence](ideas/existence/picture.svg) | ![Ends](ideas/ends/picture.svg) |
+| ![Routes](ideas/routes/picture.svg) | ![Switch price](ideas/switch_price/picture.svg) |
+| ![Theta](ideas/theta/picture.svg) | ![Omega](ideas/omega/picture.svg) |
+| ![Spread](ideas/spread/picture.svg) | ![Price](ideas/price/picture.svg) |
+| ![Chains](ideas/chains/picture.svg) |
 
 ## Use it
 
