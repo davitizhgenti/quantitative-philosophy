@@ -17,7 +17,7 @@ class standing(Command):
         while node.id not in known: node = node.parentNode
         return known[node.id]
 class lean(Command): args = "name:str"
-class picture(Command): args = "idea:str"
+class drawing(Command): args = "idea:str"
 class widget(Command): args = "idea:str"
 class maplink(Command): pass
 class essay(Command):

@@ -86,7 +86,7 @@ def problems(ideas, root=ROOT):
     return out
 
 def readme(ideas):
-    now, last = standings(ideas), ideas[-1]
+    now = standings(ideas)
     css = {"agreed": "fill:#cce3fd", "proposed": "fill:#fff,stroke-dasharray:4", "needs rethinking": "fill:#ffd9c2", "rejected": "fill:#e6e6e6"}
     node = lambda i: f'  i_{i.folder}["{i.title}"]:::{now[i.label].replace(" ", "_")}'
     lines = ["<!-- Written by `make readme` from the cards. Edit ideas/*/idea.tex instead. -->", "# Value and price, in small ideas", "",
@@ -95,13 +95,14 @@ def readme(ideas):
              *(f"  classDef {s.replace(' ', '_')} {c},color:#191919,stroke:#666" for s, c in css.items()), "```", "",
              "| | Idea | In one sentence | Kind | Standing |", "|---|---|---|---|---|",
              *(f"| {n} | [{i.title}](ideas/{i.folder}/idea.tex) | {i.say} | {i.kind} | {now[i.label]} |" for n, i in enumerate(ideas, 1)), "",
-             f"![The drawing so far](ideas/{last.folder}/picture.svg)", "",
+             "## The drawing, one idea at a time", "", "Blue is new. Grey is what you already know.", "", "| | |", "|---|---|",
+             *("| " + " | ".join(f"![{i.title}](ideas/{i.folder}/picture.svg)" for i in ideas[n:n + 2]) + " |" for n in range(0, len(ideas), 2)), "",
              "## Use it", "", "```", "make web      the theory as web pages, with a clickable map", "make show     open those pages on this computer",
              "make pdf      the theory as one PDF", "make check    run every check", "make detach IDEA=theta    see what would fall without an idea", "```", "",
              "## Attach something to an idea", "",
              "Put the file in the idea's folder, then add one line to its `idea.tex`:", "",
              "| Line | What it adds |", "|---|---|",
-             "| `\\picture{theta}` | the drawing made by `picture.py`, on the web and in the PDF |",
+             "| `\\drawing{theta}` | the drawing made by `picture.py`, on the web and in the PDF |",
              "| `\\widget{theta}` | `widget.html`, such as sliders or an animation; web only |",
              "| `\\essay{theta}` | `essay.tex`, a longer text; web and PDF |", ""]
     return "\n".join(lines)

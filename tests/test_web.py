@@ -1,7 +1,7 @@
 """The TeX really becomes web pages, with everything attached."""
 import re, shutil, subprocess, sys
 import pytest
-from tools.ideas import ROOT, load
+from tools.ideas import ROOT, falls, load
 
 def build(folder):
     exe = ROOT / ".venv/bin/plastex" if (ROOT / ".venv/bin/plastex").exists() else shutil.which("plastex")
@@ -33,4 +33,4 @@ def test_a_rejected_idea_shakes_the_ones_above_it(copy):
     card = copy / "ideas/routes/idea.tex"
     card.write_text(card.read_text().replace(r"\standing{agreed}", r"\standing{rejected}"))
     page, _ = build(copy)
-    assert page.count("standing-rejected") == 1 and page.count("standing-needs-rethinking") == 2
+    assert page.count("standing-rejected") == 1 and page.count("standing-needs-rethinking") == len(falls(load(), "routes"))

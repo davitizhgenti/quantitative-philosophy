@@ -1,4 +1,5 @@
 """The one drawing all ideas share: loaves along the bottom, price up the side.
+Most ideas show your week; the ones about a market (people=True) give each person a place instead.
 Each idea draws what it rests on in grey, then adds its own layer in blue."""
 import matplotlib
 matplotlib.use("Agg")
@@ -7,10 +8,11 @@ import matplotlib.pyplot as plt
 NEW, OLD, INK, SOFT = "#257de0", "#c9c9c9", "#191919", "#666666"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "svg.hashsalt": "ideas", "svg.fonttype": "path"})
 
-def blank():
+def blank(people=False):
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     ax.set(xlim=(0, 152), ylim=(0, 2.5), xticks=[0, 60, 100], yticks=[0, .5, 1, 1.5, 2])
-    ax.set_xlabel("loaves a week", color=SOFT); ax.set_ylabel("price of a loaf", color=SOFT)
+    if people: ax.set(xlim=(0, 9), ylim=(0, 2.75), xticks=[])
+    ax.set_xlabel("one place for each buyer and seller" if people else "loaves a week", color=SOFT); ax.set_ylabel("price of a loaf", color=SOFT)
     ax.tick_params(colors=SOFT, length=0)
     for side in ("top", "right"): ax.spines[side].set_visible(False)
     for side in ("left", "bottom"): ax.spines[side].set_color(OLD)
@@ -18,9 +20,9 @@ def blank():
 
 def colour(new): return NEW if new else OLD
 
-def save(draw, title, here):
+def save(draw, title, here, people=False):
     """Write picture.svg (web) and picture.pdf (print) next to the idea."""
-    fig, ax = blank()
+    fig, ax = blank(people)
     draw(ax, new=True)
     ax.set_title(title, loc="left", color=INK, fontsize=13, pad=12)
     fig.tight_layout()

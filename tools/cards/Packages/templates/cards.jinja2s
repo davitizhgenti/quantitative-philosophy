@@ -8,7 +8,7 @@ name: standing
 name: lean
 <span class="tag" title="{{ obj.attributes.name }}">a step is proved in Lean</span>
 
-name: picture
+name: drawing
 <img class="picture" src="ideas/{{ obj.attributes.idea }}/picture.svg" alt="Drawing for the idea {{ obj.attributes.idea }}">
 
 name: widget

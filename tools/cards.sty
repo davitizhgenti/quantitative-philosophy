@@ -3,12 +3,13 @@
 \RequirePackage[margin=2.6cm]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage{hyperref}
+\AddToHook{env/idea/before}{\clearpage}   % one card, one page
 \newcommand{\kind}[1]{\textsc{#1}}
 \newcommand{\standing}[2]{\ \textcolor{gray}{(#1, #2)}}
 \newcommand{\uses}[1]{\ \textcolor{gray}{\small rests on \textit{#1}}}
 \newcommand{\lean}[1]{\ \textcolor{gray}{\small a step is proved in Lean}}
 \newcommand{\say}[1]{\par\smallskip{\large\upshape #1}\par}
-\newcommand{\picture}[1]{\begin{center}\includegraphics[width=.78\linewidth]{ideas/#1/picture.pdf}\end{center}}
+\newcommand{\drawing}[1]{\begin{center}\includegraphics[width=.78\linewidth]{ideas/#1/picture.pdf}\end{center}}
 \newcommand{\widget}[1]{}
 \newcommand{\maplink}{}
 \newcommand{\essay}[1]{\par\input{ideas/#1/essay}}
