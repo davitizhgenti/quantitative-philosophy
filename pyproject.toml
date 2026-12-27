@@ -1,9 +1,9 @@
 [project]
 name = "quant-philosophy"
 version = "0.1.0"
-description = "A theory of value and price in ten small, detachable ideas"
+description = "A theory of value and price in small, detachable ideas"
 requires-python = ">=3.12"
-dependencies = ["numpy", "scipy", "matplotlib", "networkx", "pydantic", "plastexdepgraph==0.0.5", "plasTeX==3.1"]
+dependencies = ["numpy", "scipy", "matplotlib", "networkx", "pydantic", "plasTeX==3.1", "pygraphviz", "jinja2", "latex2mathml"]
 [dependency-groups]
 dev = ["pytest", "pytest-xdist", "hypothesis"]
 [tool.uv]

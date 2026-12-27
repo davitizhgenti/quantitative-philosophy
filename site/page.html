@@ -1,0 +1,22 @@
+{%- macro standing(s) %}<span class="{{ s|replace(' ', '-') }}">{{ s }}</span>{% endmacro -%}
+{%- macro nav() %}<nav aria-label="Ideas">
+<a class="title" href="index.html">{{ title }}</a>
+<ul>{% for i in ideas %}
+<li><a href="{{ i.folder }}.html"{% if i.label == here %} aria-current="page"{% endif %}><span>{{ loop.index }}</span><span>{{ i.title }}</span><span>{{ now[i.label] if now[i.label] != 'agreed' }}</span></a></li>{% endfor %}
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav>{% endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if heading %}{{ heading }} · {% endif %}{{ title }}</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="side">{{ nav() }}</div>
+<details class="menu"><summary>Ideas</summary>{{ nav() }}</details>
+<main>
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,9 +1,8 @@
-import json, re, shutil, subprocess
 from pathlib import Path
-import pytest
 from hypothesis import given, strategies as st
 from ideas.price.model import FLOORS, price_range
 from ideas.spread.model import OTHER_WAYS, PRICE, buying, spread
+from tools.js import ask, needs_node
 
 many = st.lists(st.integers(1, 60), min_size=1, max_size=12)
 
@@ -35,11 +34,9 @@ def test_if_every_buyer_values_it_more_the_range_never_falls(ps, fs, rise):
     before, after = price_range(ps, fs), price_range([p + rise for p in ps], fs)
     if before: assert after[1] >= before[1] and after[2] >= before[2]
 
-@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
-def test_the_widget_counts_the_same(tmp_path):
-    js = re.search(r'<script id="model">(.*?)</script>', (Path(__file__).parent / "widget.html").read_text(), re.S)[1]
+@needs_node
+def test_the_slider_counts_the_same():
     prices = [round(.5 + i * .05, 2) for i in range(45)]
-    (tmp_path / "t.js").write_text(js + f"\nconsole.log(JSON.stringify([BUYERS, SELLERS, {prices}.map(count)]))")
-    b, s, got = json.loads(subprocess.run(["node", tmp_path / "t.js"], capture_output=True, text=True, check=True).stdout)
+    b, s, got = ask(Path(__file__).parents[1] / "experiments/sliders.html", f"[BUYERS, SELLERS, {prices}.map(count)]")
     assert b == spread(OTHER_WAYS) and s == sorted(FLOORS)
     assert got == [[buying(b, p), sum(f < p for f in s)] for p in prices]

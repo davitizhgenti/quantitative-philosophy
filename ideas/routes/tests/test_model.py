@@ -1,8 +1,13 @@
+from dataclasses import replace
+from pathlib import Path
 import numpy as np
 from hypothesis import given, strategies as st
 from scipy.optimize import linprog
 from ideas.routes.model import BREAD, NEED, Route, best_mix
 from ideas.routes.strategies import markets
+from tools.js import ask, needs_node
+
+PAGE = Path(__file__).parents[1] / "experiments/risky_shop.html"
 
 def total(routes, mix):
     return sum(r.cost() * mix[r.name] for r in routes)
@@ -27,3 +32,10 @@ def test_no_other_mix_is_cheaper(m):
     assert (mix is not None) == lp.success
     if mix:
         assert sum(mix.values()) == need and abs(total(routes, mix) - lp.fun) < 1e-6
+
+@needs_node
+def test_the_experiment_uses_the_same_rule():
+    cases = [(f / 100, m / 7) for f in range(0, 51, 5) for m in range(1, 36, 4)]
+    for (f, m), g in zip(cases, ask(PAGE, f"{[list(c) for c in cases]}.map(c => mix(...c).take)")):
+        want = best_mix([replace(BREAD[0], fails=f), *BREAD[1:]], NEED, m)
+        assert g == [want[r.name] for r in BREAD]

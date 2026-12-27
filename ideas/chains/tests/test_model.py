@@ -1,8 +1,13 @@
+from dataclasses import replace
+from pathlib import Path
 import pytest
 from hypothesis import given, strategies as st
 from ideas.chains.model import MILLS, reaches_you, shops
 from ideas.routes.model import BREAD, NEED, Route
 from ideas.switch_price.model import switch_price
+from tools.js import ask, needs_node
+
+PAGE = Path(__file__).parents[1] / "experiments/mills.html"
 
 rises = st.floats(0, 3)
 ONE_MILL = [MILLS[0], Route("Mill 2", 99)]               # Shop A has nowhere else to go
@@ -28,3 +33,11 @@ def test_never_more_than_flow_times_change_and_never_falling(a, b, second_mill):
     low, high = sorted((a, b))
     assert -1e-9 <= reaches_you(low, mills) <= 60 * low + 1e-9
     assert reaches_you(low, mills) <= reaches_you(high, mills) + 1e-9
+
+@needs_node
+def test_the_experiment_passes_on_the_same():
+    cases = [(r / 20, 1 + o / 20) for r in range(21) for o in range(21)]
+    for (r, o), g in zip(cases, ask(PAGE, f"{[list(c) for c in cases]}.map(c => passes(...c))")):
+        mills = [MILLS[0], replace(MILLS[1], price=o)]
+        assert g[1] == pytest.approx(shops(r, mills)[0].price - shops(0, mills)[0].price)
+        assert 60 * g[2] == pytest.approx(reaches_you(r, mills))

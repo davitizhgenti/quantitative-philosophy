@@ -1,12 +1,16 @@
 """The one drawing all ideas share: loaves along the bottom, price up the side.
 Most ideas show your week; the ones about a market (people=True) give each person a place instead.
-Each idea draws what it rests on in grey, then adds its own layer in blue."""
+Each idea draws what it rests on in grey, then adds its own layer in colour."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
+from tools.look import ROOT, tokens
 
-NEW, OLD, INK, SOFT = "#257de0", "#c9c9c9", "#191919", "#666666"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "svg.hashsalt": "ideas", "svg.fonttype": "path"})
+LOOK = tokens()
+NEW, OLD, INK, SOFT = LOOK["accent"], LOOK["line"], LOOK["text"], LOOK["muted"]
+font_manager.fontManager.addfont(ROOT / "fonts/FiraGO-400.ttf")
+plt.rcParams.update({"font.family": "FiraGO", "font.size": 11, "svg.hashsalt": "ideas", "svg.fonttype": "path"})
 
 def blank(people=False):
     fig, ax = plt.subplots(figsize=(7.2, 4.4))

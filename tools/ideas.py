@@ -5,14 +5,13 @@
   python -m tools.ideas readme           rewrite README.md from the cards
 """
 import re, sys
-from pathlib import Path
 from typing import Literal
 import networkx as nx
 from pydantic import BaseModel, Field
+from tools.look import ROOT, tokens
 
-ROOT = Path(__file__).resolve().parent.parent
 MAX_IDEAS, MAX_WORDS, MAX_USES = 10, 150, 3
-COLOURS = {"agreed": "#cce3fd", "proposed": "#ffffff", "needs rethinking": "#ffd9c2", "rejected": "#e6e6e6"}
+VERDICTS = ("passed", "failed", "failed narrowly", "inconclusive", "not run")
 
 class Idea(BaseModel):
     label: str
@@ -25,6 +24,8 @@ class Idea(BaseModel):
     say: str = Field(min_length=1)
     parts: dict[str, str]
     words: int = Field(le=MAX_WORDS)
+    experiments: list[str] = []
+    tests: list[tuple[int, Literal[VERDICTS]]] = []      # what the world said: (number, verdict)
 
     @property
     def folder(self): return self.label.replace("-", "_")
@@ -49,12 +50,24 @@ def parse(tex):
     say = argument(tex, "say") or ""
     return Idea(label=argument(tex, "label") or "", title=re.search(r"\\begin\{idea\}\[(.*?)\]", tex)[1], kind=argument(tex, "kind"),
                 standing=argument(tex, "standing"), date=argument(tex, "standing", 2), uses=names(argument(tex, "uses")),
-                lean=names(argument(tex, "lean")), say=say, parts=parts, words=len(" ".join([say, *parts.values()]).split()))
+                lean=names(argument(tex, "lean")), say=say, parts=parts, words=len(" ".join([say, *parts.values()]).split()),
+                experiments=re.findall(r"\\experiment\{\w+\}\{(.*?)\}", tex))
 
 def load(root=ROOT):
     """The ideas in theory.tex, in reading order."""
     lines = re.findall(r"^\\input\{ideas/(\w+)/idea\.tex\}", (root / "theory.tex").read_text(), re.M)
-    return [parse((root / "ideas" / f / "idea.tex").read_text()) for f in lines]
+    ideas = [parse((root / "ideas" / f / "idea.tex").read_text()) for f in lines]
+    for i in ideas:
+        rows = re.findall(r"^\\test\{(\d+)\}\{(.*?)\}", (root / "ideas" / i.folder / "tests/tests.tex").read_text(), re.M)
+        for n, verdict in rows:
+            if verdict not in VERDICTS: raise ValueError(f"{i.label}: test {n} says '{verdict}', which is not one of {VERDICTS}")
+        i.tests = [(int(n), v) for n, v in rows]
+    return ideas
+
+def tally(idea):
+    """How its tests against the world went, in a few words."""
+    run = [v for _, v in idea.tests if v != "not run"]
+    return f"{run.count('passed')} of {len(run)} passed" if run else "none yet"
 
 def graph(ideas):
     """An arrow from each idea to the ones that rest on it."""
@@ -72,38 +85,48 @@ def standings(ideas):
 
 def problems(ideas, root=ROOT):
     out, seen = [], set()
-    if len(ideas) > MAX_IDEAS: out.append(f"{len(ideas)} ideas; the limit is {MAX_IDEAS}. Merge, replace or move one to bench/.")
+    if len(ideas) > MAX_IDEAS: out.append(f"{len(ideas)} ideas; the limit is {MAX_IDEAS}. Merge, replace or remove one.")
     for i in ideas:
         if i.label in seen: out.append(f"{i.label}: used twice")
         for u in i.uses:
             if u not in seen: out.append(f"{i.label}: rests on '{u}', which does not come before it")
         for name, text in i.parts.items():
             if not text.strip(): out.append(f"{i.label}: \\{name} is missing")
-        for f in ("model.py", "test_model.py", "picture.py"):
+        for f in ("model.py", "picture.py", "tests/test_model.py", *(f"experiments/{e}" for e in i.experiments)):
             if not (root / "ideas" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
+        if not i.experiments: out.append(f"{i.label}: no experiment")
         seen.add(i.label)
     if not nx.is_directed_acyclic_graph(graph(ideas)): out.append("the ideas go round in a circle")
     return out
 
 def readme(ideas):
     now = standings(ideas)
-    css = {"agreed": "fill:#cce3fd", "proposed": "fill:#fff,stroke-dasharray:4", "needs rethinking": "fill:#ffd9c2", "rejected": "fill:#e6e6e6"}
+    c = tokens()
+    css = {"agreed": f"stroke:{c['text']}", "proposed": f"stroke:{c['text']},stroke-dasharray:4", "needs rethinking": f"stroke:{c['warning']},stroke-width:3px", "rejected": f"stroke:{c['line']}"}
     node = lambda i: f'  i_{i.folder}["{i.title}"]:::{now[i.label].replace(" ", "_")}'
     lines = ["<!-- Written by `make readme` from the cards. Edit ideas/*/idea.tex instead. -->", "# Value and price, in small ideas", "",
-             "A theory of why things have value and how that becomes a price. Each idea fits on one card, adds one thing to the same drawing, and can be removed on its own.", "",
+             "A theory of why things have value and how that becomes a price. Each idea has one page, adds one thing to the same drawing, and can be removed on its own.", "",
              "```mermaid", "flowchart LR", *map(node, ideas), *(f"  i_{u.replace('-', '_')} --> i_{i.folder}" for i in ideas for u in i.uses),
-             *(f"  classDef {s.replace(' ', '_')} {c},color:#191919,stroke:#666" for s, c in css.items()), "```", "",
-             "| | Idea | In one sentence | Kind | Standing |", "|---|---|---|---|---|",
-             *(f"| {n} | [{i.title}](ideas/{i.folder}/idea.tex) | {i.say} | {i.kind} | {now[i.label]} |" for n, i in enumerate(ideas, 1)), "",
-             "## The drawing, one idea at a time", "", "Blue is new. Grey is what you already know.", "", "| | |", "|---|---|",
+             *(f"  classDef {s.replace(' ', '_')} fill:{c['page']},color:{c['text']},{x}" for s, x in css.items()), "```", "",
+             "| | Idea | In one sentence | Standing | Tests against the world |", "|---|---|---|---|---|",
+             *(f"| {n} | [{i.title}](ideas/{i.folder}/idea.tex) | {i.say} | {now[i.label]} | {tally(i)} |" for n, i in enumerate(ideas, 1)), "",
+             "## The drawing, one idea at a time", "", "Petrol is new. Grey is what you already know.", "", "| | |", "|---|---|",
              *("| " + " | ".join(f"![{i.title}](ideas/{i.folder}/picture.svg)" for i in ideas[n:n + 2]) + " |" for n in range(0, len(ideas), 2)), "",
              "## Use it", "", "```", "make web      the theory as web pages, with a clickable map", "make show     open those pages on this computer",
              "make pdf      the theory as one PDF", "make check    run every check", "make detach IDEA=theta    see what would fall without an idea", "```", "",
+             "## What is in an idea's folder", "",
+             "| | |", "|---|---|",
+             "| `idea.tex` | the idea itself: one sentence, an example, why believe it, the best objection, when to drop it |",
+             "| `model.py`, `picture.py` | the idea as code, and its drawing |",
+             "| `tests/` | is it true? `test_model.py` checks the model; `tests.tex` lists every test against the world, failures too |",
+             "| `experiments/` | anything interesting: sliders, simulations, animations, pictures |", "",
+             "Test numbers follow the private lab notebook they come from. Tests of ideas that are not here yet are left out.", "",
              "## Attach something to an idea", "",
              "Put the file in the idea's folder, then add one line to its `idea.tex`:", "",
              "| Line | What it adds |", "|---|---|",
              "| `\\drawing{theta}` | the drawing made by `picture.py`, on the web and in the PDF |",
-             "| `\\widget{theta}` | `widget.html`, such as sliders or an animation; web only |",
+             "| `\\experiment{theta}{sliders.html}{Name}{What it shows}` | a file in `experiments/`: a page with sliders, or a picture or GIF; web only |",
+             "| `\\tests{theta}` | the rows of `tests/tests.tex` |",
              "| `\\essay{theta}` | `essay.tex`, a longer text; web and PDF |", ""]
     return "\n".join(lines)
 

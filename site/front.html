@@ -1,0 +1,14 @@
+{% extends "page.html" %}
+{% block main %}
+<h1>{{ title }}</h1>
+<p class="say">A theory of why things have value and how that becomes a price. Each idea takes one page, adds one thing to the same drawing, and can be removed on its own.</p>
+<h2>How the ideas rest on each other</h2>
+<div class="map">{{ map }}</div>
+<h2>The ideas</h2>
+<table class="ideas">
+<thead><tr><th>No.</th><th>Idea</th><th>In one sentence</th><th>Tests</th><th>Standing</th></tr></thead>
+<tbody>{% for i in ideas %}
+<tr><td>{{ loop.index }}</td><td><a href="{{ i.folder }}.html">{{ i.title }}</a></td><td class="sentence">{{ says[i.label] }}</td><td class="tally">{{ tally[i.label] }}</td><td class="stand">{{ standing(now[i.label]) }}</td></tr>{% endfor %}
+</tbody></table>
+<p>Tests are the ones against the world. Every failure stays listed on the idea's page.</p>
+{% endblock %}

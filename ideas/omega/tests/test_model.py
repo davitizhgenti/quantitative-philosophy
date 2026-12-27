@@ -1,8 +1,12 @@
 from dataclasses import replace
+from pathlib import Path
 import numpy as np, pytest
 from hypothesis import given, strategies as st
 from scipy.optimize import linprog
 from ideas.omega.model import SHOP_A, SHOP_B, Buyer, best_placing, floor, omega
+from tools.js import ask, needs_node
+
+PAGE = Path(__file__).parents[1] / "experiments/cafe.html"
 
 @st.composite
 def bakers(draw):
@@ -44,3 +48,10 @@ def test_the_sign_says_whether_it_is_served(m):
         assert w <= 1
         if w > 0: assert got > 0
         if w < 0: assert got == 0
+
+@needs_node
+def test_the_experiment_uses_the_same_formula():
+    offers = [i / 20 for i in range(1, 49)]
+    for c, g in zip(offers, ask(PAGE, f"{offers}.map(omegas)")):
+        shops = [([buyers[0], replace(buyers[1], pays=c)], supply) for buyers, supply in (SHOP_A, SHOP_B)]
+        assert g == pytest.approx([omega(*s, "You") for s in shops])

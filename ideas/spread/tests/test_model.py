@@ -1,6 +1,11 @@
+from pathlib import Path
+import pytest
 from hypothesis import given, strategies as st
 from ideas.routes.model import Route, best_mix
 from ideas.spread.model import OTHER_WAYS, PRICE, buying, spread
+from tools.js import ask, needs_node
+
+PAGE = Path(__file__).parents[1] / "experiments/alike.html"
 
 costs = st.lists(st.integers(1, 100), min_size=1, max_size=30)
 
@@ -25,3 +30,10 @@ def test_two_markets_with_one_average_can_react_differently():
     tight, wide = [2.0] * 4, [1.4, 1.6, 2.4, 2.6]
     assert sum(tight) == sum(wide)
     assert [buying(tight, 1.3) - buying(tight, 1.7), buying(wide, 1.3) - buying(wide, 1.7)] == [0, 2]
+
+@needs_node
+def test_the_experiment_counts_the_same():
+    ps, mean = spread(OTHER_WAYS), sum(OTHER_WAYS) / len(OTHER_WAYS)
+    cases = [(d / 10, 1.013 + .05 * i) for d in range(11) for i in range(30)]
+    assert ask(PAGE, "spread(1)") == pytest.approx(ps)
+    assert ask(PAGE, f"{[list(c) for c in cases]}.map(c => buying(...c))") == [buying([mean + d * (p - mean) for p in ps], price) for d, price in cases]

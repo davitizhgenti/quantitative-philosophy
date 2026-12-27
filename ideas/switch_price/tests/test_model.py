@@ -1,9 +1,13 @@
 from dataclasses import replace
+from pathlib import Path
 from math import inf, isinf
 from hypothesis import given, strategies as st
 from ideas.routes.model import BREAD, NEED, Route, best_mix
 from ideas.routes.strategies import markets
 from ideas.switch_price.model import switch_price
+from tools.js import ask, needs_node
+
+PAGE = Path(__file__).parents[1] / "experiments/leaving.html"
 
 def at(routes, name, price):
     return [replace(r, price=price) if r.name == name else r for r in routes]
@@ -36,3 +40,10 @@ def test_a_dearer_rival_never_lowers_it(m, rise):
     routes, need = m
     dearer = at(routes, "r1", routes[1].price + rise)
     assert switch_price(dearer, need, "r0") >= switch_price(routes, need, "r0")
+
+@needs_node
+def test_the_experiment_uses_the_same_rule():
+    cases = [(round(1.02 + .05 * i, 2), most) for i in range(30) for most in range(0, 121, 10)]      # .02: never exactly at a tie
+    for (price, most), (n, p) in zip(cases, ask(PAGE, f"{[list(c) for c in cases]}.map(c => [bought(...c), pstar(c[1])])")):
+        routes = [replace(BREAD[0], price=price), replace(BREAD[1], most=most), BREAD[2]]
+        assert n == best_mix(routes, NEED)["Shop A"] and p == switch_price(routes, NEED, "Shop A")
