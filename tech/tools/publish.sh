@@ -14,4 +14,4 @@ old=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
 [ -z "$old" ] || git fetch -q origin gh-pages
 new=$(git commit-tree "$tree" ${old:+-p "$old"} -m "The website, made from $(git rev-parse --short main)")
 git push -q origin "$new:refs/heads/gh-pages"
-echo "published: https://davitizhgenti.github.io/quant-philosophy/"
+echo "published: https://davitizhgenti.github.io/quantitative-philosophy/"

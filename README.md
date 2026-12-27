@@ -2,7 +2,7 @@
 
 A theory of why things have value and how that becomes a price.
 
-**Read it here: https://davitizhgenti.github.io/quant-philosophy/**
+**Read it here: https://davitizhgenti.github.io/quantitative-philosophy/**
 
 Each idea takes one page, with a drawing, sliders to play with, and every test of it, failures too. Any idea can be rejected without losing the rest.
 
