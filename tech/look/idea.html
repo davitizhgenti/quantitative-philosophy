@@ -1,7 +1,7 @@
 {% extends "page.html" %}
 {% block main %}
-{% set links %}{% for i in ideas if i.label in idea.uses %}{{ ', ' if not loop.first }}<a href="{{ i.folder }}.html">{{ i.title }}</a>{% endfor %}{% endset %}
-{% set above %}{% for i in ideas if idea.label in i.uses %}{{ ', ' if not loop.first }}<a href="{{ i.folder }}.html">{{ i.title }}</a>{% endfor %}{% endset %}
+{% set links %}{% for i in ideas if i.label in idea.uses %}{{ ', ' if not loop.first }}<a href="../{{ i.folder }}/{{ i.folder }}.html">{{ i.title }}</a>{% endfor %}{% endset %}
+{% set above %}{% for i in ideas if idea.label in i.uses %}{{ ', ' if not loop.first }}<a href="../{{ i.folder }}/{{ i.folder }}.html">{{ i.title }}</a>{% endfor %}{% endset %}
 <h1><span class="n">{{ number }}</span>{{ idea.title }}</h1>
 <p class="say">{{ say }}</p>
 <table class="facts">
@@ -15,7 +15,7 @@
 {% for a in axioms %}<tr><th scope="row">Axiom {{ loop.index }}</th><td>{{ a }}</td></tr>
 {% endfor %}{% for f in follows %}<tr><th scope="row">So</th><td>{{ f }}</td></tr>
 {% endfor %}</table>{% endif %}
-{% if drawing %}<div class="drawing"><img src="files/{{ idea.folder }}.svg" width="720" height="440" alt="Drawing: {{ idea.title }}"></div>{% endif %}
+{% if drawing %}<div class="drawing"><img src="{{ up }}tech/build/files/{{ idea.folder }}.svg" width="720" height="440" alt="Drawing: {{ idea.title }}"></div>{% endif %}
 <table class="parts">
 {% for name, text in parts %}<tr><th scope="row">{{ name }}</th><td>{{ text }}</td></tr>
 {% endfor %}</table>
@@ -35,7 +35,7 @@
 {% endfor %}
 {% if more %}<div class="more">{{ more }}</div>{% endif %}
 <p class="turn">
-{% if number > 1 %}<a href="{{ ideas[number - 2].folder }}.html">{{ number - 1 }} {{ ideas[number - 2].title }}</a>{% else %}<span></span>{% endif %}
-{% if number < ideas|length %}<a href="{{ ideas[number].folder }}.html">{{ number + 1 }} {{ ideas[number].title }}</a>{% endif %}
+{% if number > 1 %}<a href="../{{ ideas[number - 2].folder }}/{{ ideas[number - 2].folder }}.html">{{ number - 1 }} {{ ideas[number - 2].title }}</a>{% else %}<span></span>{% endif %}
+{% if number < ideas|length %}<a href="../{{ ideas[number].folder }}/{{ ideas[number].folder }}.html">{{ number + 1 }} {{ ideas[number].title }}</a>{% endif %}
 </p>
 {% endblock %}

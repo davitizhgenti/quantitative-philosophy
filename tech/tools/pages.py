@@ -1,5 +1,5 @@
 """Turns the TeX into pages: plasTeX reads ideas/theory.tex, tech/look says how a page looks,
-and pages/ gets one simple page per idea.
+and each idea gets a simple page next to its text.
 
   python -m tools.pages
 """
@@ -42,7 +42,7 @@ def draw_map(ideas, now, direction):
     g = AGraph(directed=True, rankdir=direction, splines="ortho" if direction == "LR" else "line", ranksep=".35" if direction == "LR" else ".45", nodesep=".3", bgcolor="transparent")
     g.node_attr.update(shape="box", height=".42", width="1.5", fixedsize="true", margin="0", fontsize="14")
     g.edge_attr.update(arrowsize=".6")
-    for n, i in enumerate(ideas, 1): g.add_node(i.label, label=f"{n}  {i.title}", URL=f"{i.folder}.html", tooltip=i.title, **{"class": now[i.label].replace(" ", "-")})
+    for n, i in enumerate(ideas, 1): g.add_node(i.label, label=f"{n}  {i.title}", URL=f"ideas/{i.folder}/{i.folder}.html", tooltip=i.title, **{"class": now[i.label].replace(" ", "-")})
     for i in ideas:
         for u in i.uses: g.add_edge(u, i.label)
     svg = g.draw(format="svg", prog="dot").decode()
@@ -50,15 +50,14 @@ def draw_map(ideas, now, direction):
     return re.sub(r' (fill|stroke|font-family|font-size|id)="[^"]*"|<!--.*?-->|<title>.*?</title>', "", svg, flags=re.S)
 
 def build(root=ROOT):
-    out, tech = root / "pages", root / "tech"; files = out / "files"
+    texts, tech = root / "ideas", root / "tech"; files = tech / "build/files"
     ideas = load(root); now = standings(ideas)
     env = Environment(loader=FileSystemLoader(tech / "look"), autoescape=True, undefined=StrictUndefined, trim_blocks=True)
     text = read(root)
     title = re.search(r"<title>(.*?)</title>", text)[1]
-    page = lambda name, template, **k: (out / name).write_text(env.get_template(template).render(
-        **{"title": title, "ideas": ideas, "by_part": by_part(ideas), "now": now, "heading": None, **k}))
+    page = lambda file, template, **k: file.write_text(env.get_template(template).render(
+        **{"title": title, "up": "../" * (len(file.relative_to(root).parts) - 1), "ideas": ideas, "by_part": by_part(ideas), "now": now, "heading": None, **k}))
     shutil.rmtree(files, ignore_errors=True); files.mkdir(parents=True)
-    for old in out.glob("*.html"): old.unlink()
     says = {}
     for number, idea in enumerate(ideas, 1):
         body = re.search(rf'<x-idea name="{idea.label}">(.*?)</x-idea>', text, re.S)[1]
@@ -68,7 +67,7 @@ def build(root=ROOT):
         given, so = ([Markup(x.strip()) for x in re.findall(rf"<x-{t}>(.*?)</x-{t}>", body, re.S)] for t in ("axiom", "follows"))
         body = re.sub(r"<x-(axiom|follows)>.*?</x-\1>", "", body, flags=re.S)
         drawing, _, body = take("x-drawing", body)
-        folder, tests, experiments = tech / "models" / idea.folder, [], []
+        folder, tests, experiments = texts / idea.folder, [], []
         if drawing: shutil.copy(tech / f"build/pictures/{idea.folder}.svg", files)
         while (got := take("x-test", body))[0]:
             _, what, question = take("x-what", got[1]); body = got[2]
@@ -77,15 +76,14 @@ def build(root=ROOT):
             _, what, name = take("x-what", got[1]); body = got[2]; file = folder / got[0]
             if file.suffix == ".html": shown = Markup(file.read_text())
             else:
-                shown = Markup('<img class="drawing" src="files/{0}" alt="{1}" style="width:100%">').format(f"{idea.folder}_{file.name}", name)
-                shutil.copy(file, files / f"{idea.folder}_{file.name}")
+                shown = Markup('<img class="drawing" src="{0}" alt="{1}" style="width:100%">').format(file.name, name)
             experiments.append((Markup(name), Markup(what), shown))
         more = re.sub(r"<p>\s*</p>", "", body).strip()
-        page(f"{idea.folder}.html", "idea.html", heading=idea.title, idea=idea, number=number, say=Markup(say), drawing=drawing, axioms=given, follows=so,
-             tests=tests, experiments=experiments, checks=(folder / "test_model.py").read_text().count("\ndef test_"), parts=[(PARTS[p], parts[p]) for p in PARTS], more=Markup(more))
-    page("index.html", "front.html", says=says, tally={i.label: tally(i) for i in ideas}, map=Markup("".join(f'<div class="{c}">{draw_map(ideas, now, d)}</div>' for c, d in (("wide", "LR"), ("tall", "TB")))))
+        page(folder / f"{idea.folder}.html", "idea.html", heading=idea.title, idea=idea, number=number, say=Markup(say), drawing=drawing, axioms=given, follows=so,
+             tests=tests, experiments=experiments, checks=(tech / "models" / idea.folder / "test_model.py").read_text().count("\ndef test_"), parts=[(PARTS[p], parts[p]) for p in PARTS], more=Markup(more))
+    page(root / "index.html", "front.html", says=says, tally={i.label: tally(i) for i in ideas}, map=Markup("".join(f'<div class="{c}">{draw_map(ideas, now, d)}</div>' for c, d in (("wide", "LR"), ("tall", "TB")))))
     for name, inside in re.findall(r'<x-section name="([^"]*)">(.*?)</x-section>', text, re.S):
-        if "<x-idea" not in inside: page(f"{name.lower()}.html", "text.html", heading=name, text=Markup(inside))
+        if "<x-idea" not in inside: page(texts / f"{name.lower()}.html", "text.html", heading=name, text=Markup(inside))
     colours = ":root { " + " ".join(f"--{k}: {v};" for k, v in tokens(root).items()) + " }\n"
     (files / "style.css").write_text(colours + (tech / "look/style.css").read_text())
     for f in (tech / "fonts").glob("*.woff2"): shutil.copy(f, files)

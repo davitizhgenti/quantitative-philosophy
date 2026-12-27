@@ -63,11 +63,11 @@ def parse(tex):
 def load(root=ROOT):
     """The ideas in theory.tex, in reading order."""
     ideas, part = [], ""
-    for section, folder in re.findall(r"^\\section\{(.*?)\}|^\\input\{(\w+)\.tex\}", (root / "ideas/theory.tex").read_text(), re.M):
+    for section, folder in re.findall(r"^\\section\{(.*?)\}|^\\input\{(\w+)/\w+\.tex\}", (root / "ideas/theory.tex").read_text(), re.M):
         if section: part = section
-        elif folder != "decisions": ideas.append(parse((root / "ideas" / f"{folder}.tex").read_text()).model_copy(update={"part": part}))
+        else: ideas.append(parse((root / "ideas" / folder / f"{folder}.tex").read_text()).model_copy(update={"part": part}))
     for i in ideas:
-        rows = re.findall(r"^\\test\{(\d+)\}\{(.*?)\}", (root / "ideas" / f"{i.folder}.tex").read_text(), re.M)
+        rows = re.findall(r"^\\test\{(\d+)\}\{(.*?)\}", (root / "ideas" / i.folder / f"{i.folder}.tex").read_text(), re.M)
         for n, verdict in rows:
             if verdict not in VERDICTS: raise ValueError(f"{i.label}: test {n} says '{verdict}', which is not one of {VERDICTS}")
         i.tests = [(int(n), v) for n, v in rows]
@@ -109,8 +109,10 @@ def problems(ideas, root=ROOT):
         for name, text in i.parts.items():
             if not text.strip(): out.append(f"{i.label}: \\{name} is missing")
         if (i.kind == "axioms") != bool(i.axioms): out.append(f"{i.label}: kind 'axioms' and \\axiom lines go together")
-        for f in ("model.py", "picture.py", "test_model.py", *i.experiments):
+        for f in ("model.py", "picture.py", "test_model.py"):
             if not (root / "tech/models" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
+        for f in i.experiments:
+            if not (root / "ideas" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
         if not i.experiments: out.append(f"{i.label}: no experiment")
         seen.add(i.label)
     if not nx.is_directed_acyclic_graph(graph(ideas)): out.append("the ideas go round in a circle")

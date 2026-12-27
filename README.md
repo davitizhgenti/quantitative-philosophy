@@ -1,13 +1,17 @@
 # Value and price, in small ideas
 
-A theory of why things have value and how that becomes a price.
+A theory of why things have value and how that becomes a price. To read it, open `index.html` with a double-click.
 
-| Folder | What is in it |
+Each idea is one folder in `ideas/`. For example, `ideas/existence/` holds:
+
+| File | What it is |
 |---|---|
-| `ideas/` | **The philosophy.** One text file per idea. `theory.tex` is the list of ideas in order, and `decisions.tex` says what was agreed or rejected, and when. |
-| `pages/` | **What you read.** Open `pages/index.html` with a double-click. It is made from `ideas/`, so don't edit it. |
-| `tech/` | **Everything technical:** the code, drawings, sliders, tests and proofs. You can ignore it to read or write the theory. |
+| `existence.tex` | the text: **edit this** |
+| `existence.html` | the page: read this. It is made from the text, so don't edit it. |
+| `is_it_in.slider.html` | something to play with, shown on the page |
 
-To change an idea, edit its file in `ideas/`, run `make`, and refresh the page.
+`ideas/theory.tex` is the list of ideas in order. `ideas/decisions.tex` says what was agreed or rejected, and when.
 
-`make pdf` also makes one PDF, `pages/theory.pdf`. `make check` runs every check.
+After an edit, run `make` and refresh the page. `make pdf` also makes one PDF, `theory.pdf`, and `make check` runs every check.
+
+`tech/` holds everything technical. You can ignore it to read or write the theory.

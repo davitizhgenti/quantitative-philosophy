@@ -7,7 +7,7 @@ from models.routes.strategies import markets
 from models.switch_price.model import switch_price
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "leaving.html"
+PAGE = Path(__file__).parents[3] / "ideas/switch_price/leaving.slider.html"
 
 def at(routes, name, price):
     return [replace(r, price=price) if r.name == name else r for r in routes]

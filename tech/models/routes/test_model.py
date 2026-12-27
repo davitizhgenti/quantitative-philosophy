@@ -7,7 +7,7 @@ from models.routes.model import BREAD, NEED, Route, best_mix
 from models.routes.strategies import markets
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "risky_shop.html"
+PAGE = Path(__file__).parents[3] / "ideas/routes/risky_shop.slider.html"
 
 def total(routes, mix):
     return sum(r.cost() * mix[r.name] for r in routes)

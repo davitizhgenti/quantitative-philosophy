@@ -3,7 +3,7 @@ from hypothesis import given, strategies as st
 from models.existence.model import ASKED, WHOLE, believe, is_in
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "is_it_in.html"
+PAGE = Path(__file__).parents[3] / "ideas/existence/is_it_in.slider.html"
 
 wholes = st.frozensets(st.text())
 

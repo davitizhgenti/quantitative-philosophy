@@ -7,7 +7,7 @@ from models.routes.model import BREAD, NEED, Route
 from models.switch_price.model import switch_price
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "mills.html"
+PAGE = Path(__file__).parents[3] / "ideas/chains/mills.slider.html"
 
 rises = st.floats(0, 3)
 ONE_MILL = [MILLS[0], Route("Mill 2", 99)]               # Shop A has nowhere else to go

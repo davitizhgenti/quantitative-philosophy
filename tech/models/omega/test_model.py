@@ -6,7 +6,7 @@ from scipy.optimize import linprog
 from models.omega.model import SHOP_A, SHOP_B, Buyer, best_placing, floor, omega
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "cafe.html"
+PAGE = Path(__file__).parents[3] / "ideas/omega/cafe.slider.html"
 
 @st.composite
 def bakers(draw):

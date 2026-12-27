@@ -5,7 +5,7 @@ from models.routes.model import Route, best_mix
 from models.spread.model import OTHER_WAYS, PRICE, buying, spread
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "alike.html"
+PAGE = Path(__file__).parents[3] / "ideas/spread/alike.slider.html"
 
 costs = st.lists(st.integers(1, 100), min_size=1, max_size=30)
 

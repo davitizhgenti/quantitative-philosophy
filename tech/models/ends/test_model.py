@@ -4,7 +4,7 @@ from hypothesis import given, strategies as st
 from models.ends.model import BREAD, valued
 from tools.js import ask, needs_node
 
-PAGE = Path(__file__).parent / "without_the_end.html"
+PAGE = Path(__file__).parents[3] / "ideas/ends/without_the_end.slider.html"
 
 things = st.sampled_from("abcdef")
 graphs = st.dictionaries(things, st.sets(things))

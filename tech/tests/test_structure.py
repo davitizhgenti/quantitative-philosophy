@@ -26,6 +26,7 @@ def test_it_works_alone(label, tmp_path):
     tech = tmp_path / "tech"
     skip = shutil.ignore_patterns("__pycache__")
     for x in closure(label): shutil.copytree(TECH / "models" / BY[x].folder, tech / "models" / BY[x].folder, ignore=skip)
+    shutil.copytree(ROOT / "ideas" / BY[label].folder, tmp_path / "ideas" / BY[label].folder)
     (tech / "models/__init__.py").touch(); (tech / "tools").mkdir(); (tech / "tools/__init__.py").touch()
     for f in ("canvas.py", "look.py", "js.py"): shutil.copy(TECH / "tools" / f, tech / "tools")
     for d in ("docs", "fonts"): shutil.copytree(TECH / d, tech / d)
@@ -43,7 +44,7 @@ def test_rejecting_an_idea_flags_exactly_what_rests_on_it(label):
     assert now[label] == "rejected"
 
 def test_every_experiment_in_a_folder_is_shown():
-    for i in IDEAS: assert {f.name for f in (TECH / "models" / i.folder).iterdir() if f.is_file() and f.suffix != ".py"} == set(i.experiments), i.label
+    for i in IDEAS: assert {f.name for f in (ROOT / "ideas" / i.folder).iterdir()} - {f"{i.folder}.tex", f"{i.folder}.html"} == set(i.experiments), i.label
 
 def test_no_world_test_is_listed_twice():
     numbers = [n for i in IDEAS for n, _ in i.tests]
@@ -52,11 +53,11 @@ def test_no_world_test_is_listed_twice():
 def test_every_colour_comes_from_the_design():
     """Pages, sliders, drawings and print use only the colours in docs/design.md."""
     known = {c.lower() for c in tokens().values()} | {"#000000"}
-    files = [*(TECH / "look").iterdir(), *(TECH / "tools").rglob("*.py"), *(TECH / "tools").glob("*.sty"), *(TECH / "models").rglob("*.html"), *(TECH / "models").rglob("*.py"), *(TECH / "build/pictures").glob("*.svg")]
+    files = [*(TECH / "look").iterdir(), *(TECH / "tools").rglob("*.py"), *(TECH / "tools").glob("*.sty"), *(ROOT / "ideas").rglob("*.slider.html"), *(TECH / "models").rglob("*.py"), *(TECH / "build/pictures").glob("*.svg")]
     for f in files: assert {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", f.read_text())} <= known, f
 
-def test_the_philosophy_folder_holds_only_text():
-    assert {f.name for f in (ROOT / "ideas").iterdir()} == {f"{i.folder}.tex" for i in IDEAS} | {"theory.tex", "decisions.tex"}
+def test_the_philosophy_folder_holds_only_the_ideas():
+    assert {f.name for f in (ROOT / "ideas").iterdir()} - {"decisions.html"} == {i.folder for i in IDEAS} | {"theory.tex", "decisions.tex"}
 
 CARD = r"\begin{idea}[X]\label{x}\kind{bet}\standing{agreed}{2026-01-01}\uses{%s}\say{%s}\example{e}\why{w}\objection{o}\dropif{d}\end{idea}"
 

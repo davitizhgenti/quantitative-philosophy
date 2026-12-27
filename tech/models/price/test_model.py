@@ -37,6 +37,6 @@ def test_if_every_buyer_values_it_more_the_range_never_falls(ps, fs, rise):
 @needs_node
 def test_the_slider_counts_the_same():
     prices = [round(.5 + i * .05, 2) for i in range(45)]
-    b, s, got = ask(Path(__file__).parent / "sliders.html", f"[BUYERS, SELLERS, {prices}.map(count)]")
+    b, s, got = ask(Path(__file__).parents[3] / "ideas/price/price.slider.html", f"[BUYERS, SELLERS, {prices}.map(count)]")
     assert b == spread(OTHER_WAYS) and s == sorted(FLOORS)
     assert got == [[buying(b, p), sum(f < p for f in s)] for p in prices]

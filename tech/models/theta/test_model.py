@@ -37,5 +37,5 @@ def test_the_sliders_compute_the_same_numbers():
     for _ in range(300):
         routes = [Route("a", rng.randint(1, 60), 60), Route("b", rng.randint(1, 60), 40), Route("home", rng.randint(1, 60))]
         cases.append(([r.price for r in routes], [theta(routes, NEED, r.name) for r in routes]))
-    got = ask(Path(__file__).parent / "sliders.html", f"{[c[0] for c in cases]}.map(p => thetas(p).map(x => x.theta))")
+    got = ask(Path(__file__).parents[3] / "ideas/theta/prices.slider.html", f"{[c[0] for c in cases]}.map(p => thetas(p).map(x => x.theta))")
     for g, (_, want) in zip(got, cases): assert g == pytest.approx(want)

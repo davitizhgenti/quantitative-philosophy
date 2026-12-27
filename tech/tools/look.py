@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]       # holds ideas/, pages/ and tech/
+ROOT = Path(__file__).resolve().parents[2]       # holds ideas/ and tech/
 
 def tokens(root=ROOT): return dict(re.findall(r'^(\w+): "(#\w+)"$', (root / "tech/docs/design.md").read_text(), re.M))
 
