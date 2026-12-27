@@ -2,21 +2,28 @@ PY := .venv/bin/python
 export PYTHONPATH := .
 export PYTHONDONTWRITEBYTECODE := 1
 export PATH := $(HOME)/.elan/bin:$(PATH)
-.PHONY: page watch pictures pdf check models structure lean detach
+.PHONY: open site watch publish pictures pdf check models structure lean detach
 
-page: pictures
-	@$(PY) -m tools.page && echo "open index.html"
+open: site
+	@xdg-open build/site/index.html >/dev/null 2>&1 || true
 
-watch: page
-	@$(PY) -m tools.page --watch
+site: pdf
+	@$(PY) -m tools.site && echo "the website is ready: tech/build/site/index.html"
+
+watch: site
+	@$(PY) -m tools.site --watch
+
+publish:
+	@test -z "$$(git status --porcelain)" || { echo "Not published: commit your changes first."; exit 1; }
+	@$(MAKE) --no-print-directory site check
+	@sh tools/publish.sh
 
 pictures: $(patsubst models/%/picture.py,picture-%,$(wildcard models/*/picture.py))
 picture-%: ; @$(PY) -m models.$*.picture
 
 pdf: pictures
 	@mkdir -p build/texcache && $(PY) -m tools.look > build/colours.tex
-	@cd ../ideas && TEXMFVAR=$(CURDIR)/build/texcache TEXINPUTS=../tech/tools:../tech/build: latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../tech/build/pdf theory.tex
-	@cp build/pdf/theory.pdf ../
+	@cd ../ideas && TEXMFVAR=$(CURDIR)/build/texcache TEXINPUTS=../tech/tools:../tech/build: latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../tech/build/pdf theory.tex > ../tech/build/pdf.log 2>&1 || { grep -A5 '^!' ../tech/build/pdf.log; exit 1; }
 
 detach: ; @$(PY) -m tools.ideas detach $(IDEA)
 

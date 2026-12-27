@@ -1,0 +1,30 @@
+{%- macro nav() %}<nav aria-label="Ideas">
+<a class="title" href="index.html">{{ title }}</a>
+{% for part, some in parts %}
+<p class="part">{{ part }}</p>
+<ul>
+{% for n, x in some %}
+<li><a href="{{ x.folder }}.html"{% if x.folder == here %} aria-current="page"{% endif %}><span>{{ n }}</span><span>{{ x.title }}</span><span>{{ now[x.label] if now[x.label] != 'agreed' }}</span></a></li>
+{% endfor %}
+</ul>
+{% endfor %}
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a>{% if pdf %}<a href="theory.pdf">PDF</a>{% endif %}</p>
+</nav>{% endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ heading ~ ' · ' if heading }}{{ title }}</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side">{{ nav() }}</div>
+<details class="menu"><summary>Ideas</summary>{{ nav() }}</details>
+<main>
+{% block main %}{% endblock %}
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

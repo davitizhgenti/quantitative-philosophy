@@ -1,2 +1,2 @@
-page watch pdf check: ; @$(MAKE) --no-print-directory -C tech $@
-.PHONY: page watch pdf check
+open site watch pdf check publish: ; @$(MAKE) --no-print-directory -C tech $@
+.PHONY: open site watch pdf check publish

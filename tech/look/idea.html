@@ -1,0 +1,59 @@
+{% extends "page.html" %}
+{% macro links(some) %}{% for i in some %}{{ ', ' if not loop.first }}<a href="{{ i.folder }}.html">{{ i.title }}</a>{% endfor %}{% endmacro %}
+{% macro standing(s) %}<span class="{{ s|replace(' ', '-') }}">{{ s }}</span>{% endmacro %}
+{% block main %}
+<h1><span class="n">{{ number }}</span>{{ i.title }}</h1>
+<p class="say">{{ i.say|tex }}</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>{{ i.kind }}</td></tr>
+<tr><th scope="row">Standing</th><td>{{ standing(now[i.label]) }}{% if now[i.label] == i.standing %}, {{ i.date }}{% endif %}</td></tr>
+<tr><th scope="row">Rests on</th><td>{{ links(ideas|selectattr('label', 'in', i.uses)) or 'nothing' }}</td></tr>
+<tr><th scope="row">Used by</th><td>{{ links(above) or 'nothing yet' }}</td></tr>
+{% if i.lean %}
+<tr><th scope="row">Proof</th><td>{{ 'one step is' if i.lean|length == 1 else 'some steps are' }} proved in Lean</td></tr>
+{% endif %}
+</table>
+{% if i.axioms %}
+<table class="parts">
+{% for a in i.axioms %}
+<tr><th scope="row">Axiom {{ loop.index }}</th><td>{{ a|tex }}</td></tr>
+{% endfor %}
+{% for f in i.follows %}
+<tr><th scope="row">So</th><td>{{ f|tex }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+<div class="drawing"><img src="{{ i.folder }}.svg" width="720" height="440" alt="Drawing: {{ i.title }}"></div>
+<table class="parts">
+{% for key, name in names.items() %}
+<tr><th scope="row">{{ name }}</th><td>{{ i.parts[key]|tex }}</td></tr>
+{% endfor %}
+</table>
+{{ i.essay|tex }}
+<h2>Tests</h2>
+<p>The model itself is checked by {{ checks }} automatic tests. {{ 'Against the world:' if i.tests else 'Nothing has been tested against the world yet.' }}</p>
+{% if i.tests %}
+<table class="tests">
+<thead><tr><th>No.</th><th>Question</th><th>What came out</th><th>Result</th></tr></thead>
+<tbody>
+{% for number, verdict, question, what in world %}
+<tr><td>{{ number }}</td><td>{{ question|tex }}</td><td class="sentence">{{ what|tex }}</td><td class="stand">{{ verdict }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+<h2>Experiments</h2>
+{% for e in experiments %}
+<p><a href="{{ e.file }}">{{ e.name }}</a>{{ ':' if e.what }} {{ e.what }}</p>
+{% if e.page %}
+<iframe src="{{ e.file }}" title="{{ e.name }}"></iframe>
+{% else %}
+<div class="drawing"><img src="{{ e.file }}" width="720" alt="{{ e.name }}"></div>
+{% endif %}
+{% endfor %}
+<p class="turn">
+{% if before %}<a href="{{ before.folder }}.html">{{ number - 1 }} {{ before.title }}</a>{% else %}<span></span>{% endif %}
+
+{% if after %}<a href="{{ after.folder }}.html">{{ number + 1 }} {{ after.title }}</a>{% endif %}
+
+</p>
+{% endblock %}

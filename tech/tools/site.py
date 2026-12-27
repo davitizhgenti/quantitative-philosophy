@@ -1,9 +1,9 @@
-"""Puts the ideas into one page: tech/look/base.html, filled with the text of ideas/, becomes index.html.
+"""Makes the website in tech/build/site from ideas/, with the templates in tech/look.
 
-  python -m tools.page            make it once
-  python -m tools.page --watch    make it again whenever something in ideas/ changes
+  python -m tools.site            make it once
+  python -m tools.site --watch    make it again whenever something in ideas/ changes
 """
-import html, re, sys, time
+import html, re, shutil, sys, time
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from latex2mathml.converter import convert
 from markupsafe import Markup
@@ -42,41 +42,57 @@ def draw_map(ideas, now, direction):
     g = AGraph(directed=True, rankdir=direction, splines="ortho" if wide else "line", ranksep=".35" if wide else ".45", nodesep=".3", bgcolor="transparent")
     g.node_attr.update(shape="box", height=".42", width="1.5", fixedsize="true", margin="0", fontsize="14")
     g.edge_attr.update(arrowsize=".6")
-    for n, i in enumerate(ideas, 1): g.add_node(i.label, label=f"{n}  {i.title}", URL=f"#{i.label}", tooltip=i.title, **{"class": now[i.label].replace(" ", "-")})
+    for n, i in enumerate(ideas, 1): g.add_node(i.label, label=f"{n}  {i.title}", URL=f"{i.folder}.html", tooltip=i.title, **{"class": now[i.label].replace(" ", "-")})
     for i in ideas:
         for u in i.uses: g.add_edge(u, i.label)
     svg = g.draw(format="svg", prog="dot").decode()
     return Markup(re.sub(r' (fill|stroke|font-family|font-size|id)="[^"]*"|<!--.*?-->|<title>.*?</title>', "", svg[svg.index("<svg"):], flags=re.S))
 
-def experiment(file, root):
-    """What the page needs to show one file of an experiments/ folder. A page says its own name and description."""
+def experiment(file, address):
+    """What an idea's page needs to show one of its experiments. An HTML file says its own name and description."""
     text = file.read_text() if file.suffix == ".html" else ""
     say = lambda pattern: html.unescape(m[1]) if (m := re.search(pattern, text)) else ""
-    return dict(file=file.relative_to(root).as_posix(), page=bool(text), name=say("<title>(.*?)</title>") or file.stem.replace("_", " "), what=say('<meta name="description" content="(.*?)">'))
+    return dict(file=address, page=bool(text), name=say("<title>(.*?)</title>") or file.stem.replace("_", " "), what=say('<meta name="description" content="(.*?)">'))
 
 def build(root=ROOT):
     ideas = load(root); now = standings(ideas)
     if bad := problems(ideas, root): raise SystemExit("\n".join(bad))
-    here = lambda i: root / "ideas" / i.folder
-    world = {i.label: [[argument(r, "test", n) for n in (1, 2, 3, 4)] for r in re.findall(r"^\\test\{.*$", (here(i) / "tests/world.tex").read_text(), re.M)] for i in ideas}
     env = Environment(loader=FileSystemLoader(root / "tech/look"), autoescape=True, undefined=StrictUndefined, trim_blocks=True)
     env.filters["tex"] = tex
-    page = env.get_template("base.html").render(
-        title=argument((root / "ideas/theory.tex").read_text(), "title"), ideas=ideas, parts=parts(ideas), now=now, tally=tally, names=NAMES, world=world,
-        above={i.label: [x for x in ideas if i.label in x.uses] for i in ideas}, map_wide=draw_map(ideas, now, "LR"), map_tall=draw_map(ideas, now, "TB"),
-        checks={i.label: (here(i) / "tests/test_model.py").read_text().count("\ndef test_") for i in ideas},
-        experiments={i.label: [experiment(here(i) / "experiments" / e, root) for e in i.experiments] for i in ideas},
-        decisions=(root / "ideas/decisions.tex").read_text().split("\n", 1)[1])
-    (root / "tech/build").mkdir(exist_ok=True)
-    (root / "tech/build/style.css").write_text(":root { " + " ".join(f"--{k}: {v};" for k, v in tokens(root).items()) + " }\n" + (root / "tech/look/style.css").read_text())
-    (root / "index.html").write_text(page)
+    pdf = root / "tech/build/pdf/theory.pdf"
+    shared = dict(title=argument((root / "ideas/theory.tex").read_text(), "title"), parts=parts(ideas), now=now, pdf=pdf.exists())
+    pages, copies = {}, {}                        # everything is made before the old site goes, so a mistake leaves it as it was
+    def page(name, template, **k): pages[f"{name}.html"] = env.get_template(template).render(**shared, here=name, **k)
+    page("index", "front.html", heading="", tally=tally, map_wide=draw_map(ideas, now, "LR"), map_tall=draw_map(ideas, now, "TB"))
+    page("decisions", "text.html", heading="Decisions", text=(root / "ideas/decisions.tex").read_text().split("\n", 1)[1])
+    for n, i in enumerate(ideas):
+        here = root / "ideas" / i.folder
+        page(i.folder, "idea.html", heading=i.title, number=n + 1, i=i, ideas=ideas, names=NAMES, above=[x for x in ideas if i.label in x.uses],
+             before=ideas[n - 1] if n else None, after=ideas[n + 1] if n + 1 < len(ideas) else None,
+             checks=(here / "tests/test_model.py").read_text().count("\ndef test_"),
+             world=[[argument(r, "test", k) for k in (1, 2, 3, 4)] for r in re.findall(r"^\\test\{.*$", (here / "tests/world.tex").read_text(), re.M)],
+             experiments=[experiment(here / "experiments" / e, f"experiments/{i.folder}/{e}") for e in i.experiments])
+        copies[f"{i.folder}.svg"] = root / f"tech/build/pictures/{i.folder}.svg"
+        for e in i.experiments:
+            name, file = f"experiments/{i.folder}/{e}", here / "experiments" / e
+            if file.suffix == ".html": pages[name] = file.read_text().replace("../../../tech/build/site/", "../../")
+            else: copies[name] = file
+    pages["style.css"] = ":root { " + " ".join(f"--{k}: {v};" for k, v in tokens(root).items()) + " }\n" + (root / "tech/look/style.css").read_text()
+    copies |= {"experiment.js": root / "tech/look/experiment.js"} | {f.name: f for f in (root / "tech/fonts").iterdir() if f.suffix != ".ttf"}
+    if pdf.exists(): copies["theory.pdf"] = pdf
+    out = root / "tech/build/site"
+    shutil.rmtree(out, ignore_errors=True)
+    for name in [*pages, *copies]: (out / name).parent.mkdir(parents=True, exist_ok=True)
+    for name, text in pages.items(): (out / name).write_text(text)
+    for name, file in copies.items(): shutil.copy(file, out / name)
+    return out
 
 def watch():
     seen = None
     while True:
         new = {f: f.stat().st_mtime for d in ("ideas", "tech/look") for f in (ROOT / d).rglob("*.*")}
         if new != seen:
-            try: build(); print(time.strftime("%H:%M:%S"), "index.html is up to date", flush=True)
+            try: build(); print(time.strftime("%H:%M:%S"), "the website is up to date", flush=True)
             except (SystemExit, Exception) as e: print(time.strftime("%H:%M:%S"), "not updated:", e, flush=True)
             seen = new
         time.sleep(.5)

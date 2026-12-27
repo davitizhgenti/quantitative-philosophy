@@ -1,6 +1,4 @@
 # made by `make`
-/index.html
-/theory.pdf
 tech/.venv/
 tech/build/
 tech/lean/.lake/

@@ -53,7 +53,7 @@ def test_no_world_test_is_listed_twice():
 def test_every_colour_comes_from_the_design():
     """Pages, sliders, drawings and print use only the colours in docs/design.md."""
     known = {c.lower() for c in tokens().values()} | {"#000000"}
-    files = [ROOT / "index.html", *(TECH / "look").iterdir(), *(TECH / "tools").rglob("*.py"), *(TECH / "tools").glob("*.sty"), *(ROOT / "ideas").rglob("*.html"), *(TECH / "models").rglob("*.py"), *(TECH / "build/pictures").glob("*.svg")]
+    files = [*(TECH / "look").iterdir(), *(TECH / "tools").rglob("*.py"), *(TECH / "tools").glob("*.sty"), *(ROOT / "ideas").rglob("*.html"), *(TECH / "models").rglob("*.py"), *(TECH / "build/pictures").glob("*.svg")]
     for f in files: assert {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", f.read_text())} <= known, f
 
 def test_the_philosophy_folder_holds_only_the_ideas():
