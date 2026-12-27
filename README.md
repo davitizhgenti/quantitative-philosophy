@@ -1,4 +1,4 @@
-# Value and price, in small ideas
+# Quantitative philosophy
 
 A theory of why things have value and how that becomes a price.
 

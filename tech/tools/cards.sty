@@ -10,7 +10,7 @@
 \RequirePackage[hidelinks]{hyperref}
 \AtBeginDocument{\color{text}\arrayrulecolor{grid}\setlength{\parindent}{0pt}}
 \newcommand{\heading}[1]{{\fontsize{20}{24}\selectfont #1\par}}
-\renewcommand{\maketitle}{\heading{Value and price, in small ideas}\medskip{\color{muted}Davit Zhgenti\par}}
+\renewcommand{\maketitle}{\heading{Quantitative philosophy}\medskip{\color{muted}Davit Zhgenti\par}}
 \newif\ifnewpart                          % a part's first idea stays on the page with the part's name
 \renewcommand{\section}[1]{\par\ifnum\value{idea}>0\clearpage\else\bigskip\fi\heading{#1}\medskip\global\newparttrue}
 \AtBeginDocument{\renewenvironment{idea}[1][]{\ifnewpart\global\newpartfalse\else\clearpage\fi\refstepcounter{idea}\heading{{\color{muted}\theidea}\hspace{.6em}#1}\smallskip}{\input{\ideafolder/tests/world}\par}}
