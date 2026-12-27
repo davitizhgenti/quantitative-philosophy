@@ -1,0 +1,17 @@
+\begin{idea}[Chains]\label{chains}
+\kind{derived}\standing{agreed}{2026-11-21}
+\uses{switch-price}
+\say{A change passes along a chain until some valuer switches route.}
+\drawing{chains}
+\example{Shop A buys flour from Mill 1 at 1.00 a loaf. Mill 2 asks 1.20. If Mill 1 rises by 0.10, your bread rises by 0.10. If it rises by 0.50, your bread rises by only 0.20, because the shop goes to Mill 2.}
+\why{Everyone in the chain has their own switch price. The first one to reach theirs stops the change there.}
+\objection{Shops don't always pass a cost on, or not at once. True: this is what reaches you if they do. The rule itself is old (Shephard's lemma).}
+\dropif{changes keep travelling past valuers who had a cheaper way.}
+\test{45}{failed}{Does a toll on entering Manhattan slow the roads around it?}{Roads into the zone sped up by 8\%. The roads around it did not slow down.}
+\test{50}{failed}{Can the price of soybeans be worked out from the oil and meal they make?}{Close, but not enough: the usual error was 11.3\%, and we needed 10\%.}
+\test{55}{failed}{When a gas plant breaks down, does the price of power rise by the cost of the next plant?}{It rose 2.7 times as much, and a fake outage a week earlier gave almost the same.}
+\test{67}{failed narrowly}{Does a rise in wheat reach bread by the share of wheat in it?}{From wheat to bread it did: 0.057 against 0.063 expected. Shop flour did not follow wheat, which broke one of four rules.}
+\test{68}{not run}{When the river is low, does the price of grain follow the cost of barges less?}{The data were too noisy to tell, so it was not run.}
+\test{69}{not run}{The same, when a lock on the river breaks?}{Drafted, never run.}
+\experiment{chains}{mills.html}{Where does the rise stop?}{Raise the price of one mill's flour, and see how much of it reaches your bread.}
+\end{idea}

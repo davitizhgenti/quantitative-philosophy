@@ -1,0 +1,15 @@
+\begin{idea}[Omega]\label{omega}
+\kind{definition}\standing{proposed}{2026-12-05}
+\uses{switch-price}
+\say{The seller has a switch price too. $\omega = 1 - r^*/r$ says how far it is from dropping you.}
+\drawing{omega}
+\example{You pay Shop A 1.50. A café would pay 1.20 for the same loaves. Below 1.20 the shop would sell to the café, so $\omega = 1 - 1.20/1.50 = 0.20$. If nobody else wanted them, $\omega = 1$.}
+\why{A trade has two sides, and each can walk away. The same question gives both numbers: what is your best other choice?}
+\objection{A seller cares about profit, not price. So $r$ is what it keeps after the cost of serving you, and $r^*$ is what it would keep elsewhere.}
+\dropif{sellers keep serving buyers who leave them less than others would, with nothing else to explain it.}
+\test{64}{failed}{Do stocks that depend more on each buyer jump more when they join the S\&P 500?}{The opposite. The measure of dependence turned out to be almost the same thing as size.}
+\test{65}{inconclusive}{Do coins traded mostly on one exchange fall more when it drops them?}{Only 24 events had full data, and we needed 35.}
+\test{66}{failed}{The same, with five more exchanges?}{The direction was right but too weak: $-0.11$, and we needed $-0.25$.}
+\test{70}{not run}{Do bitcoin miners react more to income when their margins are thin?}{The data were too few to tell, so it was not run.}
+\experiment{omega}{cafe.html}{A café next door bids for the bread}{Raise what the café pays, and see when each shop stops selling to you.}
+\end{idea}

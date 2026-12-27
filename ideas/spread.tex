@@ -1,0 +1,16 @@
+\begin{idea}[Spread]\label{spread}
+\kind{derived}\standing{agreed}{2026-11-20}
+\uses{theta}
+\say{Buyers differ, so a market is a spread of switch prices, not one number.}
+\drawing{spread}
+\example{Eight people could buy at 1.50. Your switch price is 2.00, because baking costs you that. Someone with a cheap oven has 1.10. The five above 1.50 buy, and the three below don't.}
+\why{Each buyer decides alone, by comparing the price with their own $p^*$. Counting them gives the market. A small rise loses only buyers with $\theta$ near 0.}
+\objection{This is the demand curve, which is old. True. What it adds is the reason for the curve: each step is one buyer's next best way.}
+\dropif{people with very different other ways keep leaving at the same price.}
+\test{46}{failed}{When prices fall, do buyers thin out more for Bitcoin than for a gold token?}{No clear difference ($p = 0.43$).}
+\test{47}{failed}{Does the list of posted orders show how far a big sale moves the price?}{Hardly: the match was 0.06 for Bitcoin and 0.36 for the gold token, and we needed 0.6.}
+\test{49}{failed}{The same as 46, with a longer record?}{The gap was there, but Bitcoin's own thinning could be chance ($p = 0.087$).}
+\test{56}{failed}{Does the posted list work better if part of it is not trusted?}{A little better, still far too weak (0.18, needed 0.5).}
+\test{57}{failed}{Are orders that stay posted a better guide?}{No, worse than the latest list (0.25 against 0.33).}
+\experiment{spread}{alike.html}{What if all buyers were the same?}{Make the buyers more alike, and see what a small rise in price does.}
+\end{idea}

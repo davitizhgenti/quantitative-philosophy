@@ -1,0 +1,13 @@
+\begin{idea}[Switch price]\label{switch-price}
+\kind{derived}\standing{agreed}{2026-12-27}
+\uses{routes}\lean{QP.used_below_switch}
+\say{Every route has a price $p^*$ at which you would leave it, or start using it.}
+\drawing{switch_price}
+\example{Take Shop A away. You would need home baking, at 2.00, for the last loaves. So you would leave Shop A at 2.00. Baking replaces Shop B's loaves, so you would start baking at 1.80.}
+\why{It is proved: as a route gets dearer, you never use more of it. So there is one point where you stop.}
+\objection{This is old. Hicks called it the virtual price. True, and it is used here because it is solid.}
+\dropif{the proof is wrong, or valuers use more of a route because it got dearer.}
+\test{54}{failed}{Does an oil priced above its substitutes return faster than one priced below?}{The opposite: the return is faster from below, and none of the six oils went the predicted way.}
+\test{63}{failed narrowly}{Does a price stay near its replacement where the way to it is open?}{Four of five rules held. When two coin trusts opened, their discounts closed from 40\% and 15\% to 0.5\%. The fifth rule missed (0.395, needed 0.5).}
+\experiment{switch_price}{leaving.html}{Raise the price until you leave}{You buy the same from Shop A until one exact price. Then give Shop B more bread and watch that price move.}
+\end{idea}

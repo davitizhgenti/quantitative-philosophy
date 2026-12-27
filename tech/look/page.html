@@ -1,0 +1,14 @@
+{%- macro standing(s) %}<span class="{{ s|replace(' ', '-') }}">{{ s }}</span>{% endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if heading %}{{ heading }} · {% endif %}{{ title }}</title>
+<link rel="stylesheet" href="files/style.css">
+<body>
+<main>
+{% if heading %}<p class="back"><a href="index.html">All ideas</a></p>{% endif %}
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

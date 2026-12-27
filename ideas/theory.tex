@@ -1,0 +1,31 @@
+% The whole theory. A \section for each part, and one \input line per idea, in reading order. Remove a line and that idea is gone.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{cards}
+\theoremstyle{definition}
+\newtheorem{idea}{Idea}
+\title{Value and price, in small ideas}
+\author{Davit Zhgenti}
+\date{}
+\begin{document}
+\maketitle
+Each idea adds one thing, shown in colour, to a shared drawing. Grey is what you already know.
+
+\section{Ground}
+\input{existence.tex}
+
+\section{Value}
+\input{ends.tex}
+\input{routes.tex}
+\input{switch_price.tex}
+\input{theta.tex}
+\input{omega.tex}
+
+\section{Markets}
+\input{spread.tex}
+\input{price.tex}
+\input{chains.tex}
+
+\input{decisions.tex}
+\end{document}

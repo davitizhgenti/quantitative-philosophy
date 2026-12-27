@@ -1,7 +1,7 @@
-.venv/
+pages/
+tech/.venv/
+tech/build/
+tech/lean/.lake/
 __pycache__/
 .pytest_cache/
 .hypothesis/
-build/
-lean/.lake/
-*.paux
