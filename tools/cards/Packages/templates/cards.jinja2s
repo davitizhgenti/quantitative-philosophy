@@ -18,5 +18,11 @@ name: experiment
 name: say
 <x-say>{{ obj }}</x-say>
 
+name: axiom
+<x-axiom>{{ obj }}</x-axiom>
+
+name: follows
+<x-follows>{{ obj }}</x-follows>
+
 name: example why objection dropif
 <x-part name="{{ obj.nodeName }}">{{ obj }}</x-part>

@@ -32,6 +32,7 @@ def test_every_idea_has_a_full_page(site):
         assert re.findall(r'href="(\w+)\.html"', used) == [x.folder for x in IDEAS if i.label in x.uses]
         assert (out / f"{i.folder}.svg").exists()
         assert [(int(n), v) for n, v in re.findall(r'<tr><td>(\d+)</td>.*?class="stand">(.*?)</td>', page, re.S)] == i.tests
+        assert re.findall(r'<th scope="row">(Axiom \d+|So)</th>', page) == [f"Axiom {n}" for n, _ in enumerate(i.axioms, 1)] + ["So"] * len(i.follows)
         for e in i.experiments: assert (ROOT / "ideas" / i.folder / "experiments" / e).read_text().strip() in page
 
 def test_the_map_shows_what_rests_on_what(site):

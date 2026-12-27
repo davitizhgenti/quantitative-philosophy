@@ -17,13 +17,15 @@ class Idea(BaseModel):
     label: str
     title: str
     part: str = ""                                       # the \section of theory.tex it stands in
-    kind: Literal["assumption", "definition", "derived", "bet"]
+    kind: Literal["axioms", "assumption", "definition", "derived", "bet"]
     standing: Literal["agreed", "proposed", "rejected"]
     date: str = Field(pattern=r"^\d{4}-\d\d-\d\d$")
     uses: list[str] = Field(max_length=MAX_USES)
     lean: list[str]
     say: str = Field(min_length=1)
     parts: dict[str, str]
+    axioms: list[str] = []
+    follows: list[str] = []
     words: int = Field(le=MAX_WORDS)
     experiments: list[str] = []
     tests: list[tuple[int, Literal[VERDICTS]]] = []      # what the world said: (number, verdict)
@@ -43,15 +45,20 @@ def argument(tex, command, nth=1):
             if depth == 0: break
     return tex[start + 1:i - 1]
 
+def every(tex, command):
+    """The {argument} of each \\command, in order."""
+    return [argument(tex[m.start():], command) for m in re.finditer(rf"\\{command}(?=\{{)", tex)]
+
 def names(text): return [x.strip() for x in (text or "").split(",") if x.strip()]
 
 def parse(tex):
     tex = re.sub(r"(?<!\\)%.*", "", tex)
     parts = {p: argument(tex, p) or "" for p in ("example", "why", "objection", "dropif")}
-    say = argument(tex, "say") or ""
+    say, axioms, follows = argument(tex, "say") or "", every(tex, "axiom"), every(tex, "follows")
     return Idea(label=argument(tex, "label") or "", title=re.search(r"\\begin\{idea\}\[(.*?)\]", tex)[1], kind=argument(tex, "kind"),
                 standing=argument(tex, "standing"), date=argument(tex, "standing", 2), uses=names(argument(tex, "uses")),
-                lean=names(argument(tex, "lean")), say=say, parts=parts, words=len(" ".join([say, *parts.values()]).split()),
+                lean=names(argument(tex, "lean")), say=say, parts=parts, axioms=axioms, follows=follows,
+                words=len(" ".join([say, *axioms, *follows, *parts.values()]).split()),
                 experiments=re.findall(r"\\experiment\{\w+\}\{(.*?)\}", tex))
 
 def load(root=ROOT):
@@ -102,6 +109,7 @@ def problems(ideas, root=ROOT):
             if u not in seen: out.append(f"{i.label}: rests on '{u}', which does not come before it")
         for name, text in i.parts.items():
             if not text.strip(): out.append(f"{i.label}: \\{name} is missing")
+        if (i.kind == "axioms") != bool(i.axioms): out.append(f"{i.label}: kind 'axioms' and \\axiom lines go together")
         for f in ("model.py", "picture.py", "tests/test_model.py", *(f"experiments/{e}" for e in i.experiments)):
             if not (root / "ideas" / i.folder / f).exists(): out.append(f"{i.label}: no {f}")
         if not i.experiments: out.append(f"{i.label}: no experiment")
@@ -126,7 +134,7 @@ def readme(ideas):
              "make pdf      the theory as one PDF", "make check    run every check", "make detach IDEA=theta    see what would fall without an idea", "```", "",
              "## What is in an idea's folder", "",
              "| | |", "|---|---|",
-             "| `idea.tex` | the idea itself: one sentence, an example, why believe it, the best objection, when to drop it |",
+             "| `idea.tex` | the idea itself: one sentence, any axioms and what follows from them, an example, why believe it, the best objection, when to drop it |",
              "| `model.py`, `picture.py` | the idea as code, and its drawing |",
              "| `tests/` | is it true? `test_model.py` checks the model; `tests.tex` lists every test against the world, failures too |",
              "| `experiments/` | anything interesting: sliders, simulations, animations, pictures |", "",

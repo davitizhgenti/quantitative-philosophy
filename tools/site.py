@@ -60,6 +60,8 @@ def build(out, root=ROOT):
         _, say, body = take("x-say", body)
         says[idea.label], parts = Markup(say), {}
         while (got := take("x-part", body))[0]: parts[got[0]], body = Markup(got[1]), got[2]
+        given, so = ([Markup(x.strip()) for x in re.findall(rf"<x-{t}>(.*?)</x-{t}>", body, re.S)] for t in ("axiom", "follows"))
+        body = re.sub(r"<x-(axiom|follows)>.*?</x-\1>", "", body, flags=re.S)
         drawing, _, body = take("x-drawing", body)
         folder, tests, experiments = root / "ideas" / idea.folder, [], []
         if drawing: shutil.copy(folder / "picture.svg", out / f"{idea.folder}.svg")
@@ -74,7 +76,7 @@ def build(out, root=ROOT):
                 shutil.copy(file, out / f"{idea.folder}_{file.name}")
             experiments.append((Markup(name), Markup(what), shown))
         more = re.sub(r"<p>\s*</p>", "", body).strip()
-        page(f"{idea.folder}.html", "idea.html", heading=idea.title, here=idea.label, idea=idea, number=number, say=Markup(say), drawing=drawing,
+        page(f"{idea.folder}.html", "idea.html", heading=idea.title, here=idea.label, idea=idea, number=number, say=Markup(say), drawing=drawing, axioms=given, follows=so,
              tests=tests, experiments=experiments, checks=(folder / "tests/test_model.py").read_text().count("\ndef test_"), parts=[(PARTS[p], parts[p]) for p in PARTS], more=Markup(more))
     page("index.html", "front.html", says=says, tally={i.label: tally(i) for i in ideas}, map=Markup("".join(f'<div class="{c}">{draw_map(ideas, now, d)}</div>' for c, d in (("wide", "LR"), ("tall", "TB")))))
     for name, inside in re.findall(r'<x-section name="([^"]*)">(.*?)</x-section>', text, re.S):

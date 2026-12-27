@@ -24,6 +24,9 @@
 \newcommand{\lean}[1]{}
 \newcommand{\say}[1]{{\large #1\par}\medskip\row{Kind}{\ideakind}\row{Standing}{\ideastanding}\row{Rests on}{\ideauses}}
 \newcommand{\drawing}[1]{\par\medskip{\centering\includegraphics[width=.7\linewidth]{ideas/#1/picture.pdf}\par}\medskip}
+\AtBeginDocument{\newcounter{axiom}[idea]}
+\newcommand{\axiom}[1]{\stepcounter{axiom}\row{Axiom \theaxiom}{#1}}
+\newcommand{\follows}[1]{\row{So}{#1}}
 \newcommand{\example}[1]{\row{Example}{#1}}
 \newcommand{\why}[1]{\row{Why believe it}{#1}}
 \newcommand{\objection}[1]{\row{Best objection}{#1}}

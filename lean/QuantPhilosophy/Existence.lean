@@ -1,18 +1,26 @@
 /-!
 # Everything there is
 
-Two small steps about the whole. They show that the idea is consistent with itself, not that it is true.
+What follows from the axioms of the Existence page. Each axiom is written as an assumption of the theorem that
+uses it, so the proofs show what follows from the axioms, not that the axioms are true.
 -/
 namespace QP
 
 /-- A collection of things: for each thing, whether it is in the collection. -/
 abbrev Collection (T : Type) := T → Prop
 
-/-- The whole: the collection that contains every thing there is. -/
-def Existence (T : Type) : Collection T := fun _ => True
+/-- Axiom 2: a collection is the whole when whatever exists is in it, and whatever doesn't, isn't. -/
+def IsWhole {T : Type} (Exists_ whole : Collection T) : Prop := ∀ x, whole x ↔ Exists_ x
 
-/-- If I exist, the whole is not empty. -/
-theorem existence_is_not_empty {T : Type} (me : T) : ∃ x, Existence T x := ⟨me, trivial⟩
+/-- I exist (axiom 1), so I am in the whole (axiom 2), so it is not empty: existence exists. -/
+theorem existence_exists {T : Type} (Exists_ whole : Collection T) (me : T)
+    (axiom1 : Exists_ me) (axiom2 : IsWhole Exists_ whole) : ∃ x, whole x :=
+  ⟨me, (axiom2 me).mpr axiom1⟩
+
+/-- There is only one whole: two would have the same things in them, so they are the same. -/
+theorem only_one_whole {T : Type} (Exists_ a b : Collection T)
+    (ha : IsWhole Exists_ a) (hb : IsWhole Exists_ b) : a = b :=
+  funext fun x => propext ((ha x).trans (hb x).symm)
 
 /-- However things are matched to collections of things, some collection is left out. So collections can't all
 be things among the others, which is why the whole is not an ordinary set. This is Cantor's theorem. -/

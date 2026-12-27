@@ -11,6 +11,10 @@
 <tr><th scope="row">Used by</th><td>{{ above or 'nothing yet' }}</td></tr>
 {% if idea.lean %}<tr><th scope="row">Proof</th><td>{{ 'one step is' if idea.lean|length == 1 else 'some steps are' }} proved in Lean</td></tr>{% endif %}
 </table>
+{% if axioms %}<table class="parts">
+{% for a in axioms %}<tr><th scope="row">Axiom {{ loop.index }}</th><td>{{ a }}</td></tr>
+{% endfor %}{% for f in follows %}<tr><th scope="row">So</th><td>{{ f }}</td></tr>
+{% endfor %}</table>{% endif %}
 {% if drawing %}<div class="drawing"><img src="{{ idea.folder }}.svg" width="720" height="440" alt="Drawing: {{ idea.title }}"></div>{% endif %}
 <table class="parts">
 {% for name, text in parts %}<tr><th scope="row">{{ name }}</th><td>{{ text }}</td></tr>

@@ -5,7 +5,7 @@ A theory of why things have value and how that becomes a price. Each idea has on
 
 ```mermaid
 flowchart LR
-  i_existence["Existence"]:::proposed
+  i_existence["Existence"]:::agreed
   i_ends["Ends"]:::agreed
   i_routes["Routes"]:::agreed
   i_switch_price["Switch price"]:::agreed
@@ -32,7 +32,7 @@ flowchart LR
 
 | | Idea | In one sentence | Standing | Tests against the world |
 |---|---|---|---|---|
-| 1 | [Existence](ideas/existence/idea.tex) | Everything there is belongs to one whole. A thing is in it or it isn't, never partly. | proposed | none yet |
+| 1 | [Existence](ideas/existence/idea.tex) | I exist, so existence exists. | agreed | none yet |
 
 ## Value
 
@@ -78,7 +78,7 @@ make detach IDEA=theta    see what would fall without an idea
 
 | | |
 |---|---|
-| `idea.tex` | the idea itself: one sentence, an example, why believe it, the best objection, when to drop it |
+| `idea.tex` | the idea itself: one sentence, any axioms and what follows from them, an example, why believe it, the best objection, when to drop it |
 | `model.py`, `picture.py` | the idea as code, and its drawing |
 | `tests/` | is it true? `test_model.py` checks the model; `tests.tex` lists every test against the world, failures too |
 | `experiments/` | anything interesting: sliders, simulations, animations, pictures |
