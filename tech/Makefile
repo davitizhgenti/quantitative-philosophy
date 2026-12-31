@@ -18,7 +18,7 @@ publish:
 	@test -z "$$(git status --porcelain)" || { echo "Not published: commit your changes first."; exit 1; }
 	@$(MAKE) --no-print-directory site check
 	@mkdir -p build/tex && $(PY) -c "from tools.ideas import public; print(public())" > build/tex/public.tex
-	@$(LATEX) ../tech/build/tex/public.tex > ../tech/build/pdf.log 2>&1 || { grep -A5 '^!' ../tech/build/pdf.log; exit 1; }
+	@$(LATEX) -g ../tech/build/tex/public.tex > ../tech/build/pdf.log 2>&1 || { grep -A5 '^!' ../tech/build/pdf.log; exit 1; }
 	@$(PY) -m tools.site --public
 	@sh tools/publish.sh
 
