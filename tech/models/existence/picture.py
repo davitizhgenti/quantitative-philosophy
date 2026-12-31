@@ -7,7 +7,7 @@ TITLE = "Everything there is, in one whole"
 PLACES = {"a rock": (13, 44), "the number 7": (40, 47), "yesterday": (58, 36), "last night's dream": (22, 29), "me": (46, 22), "the idea of a unicorn": (22, 11), "a unicorn": (86, 11)}
 
 def draw(ax, new):
-    ax.add_patch(Rectangle((1, 1), 69, 56, fill=False, edgecolor=colour(new), lw=2.5))
+    ax.add_patch(Rectangle((1, 1), 69 if new else 98, 56, fill=False, edgecolor=colour(new), lw=2.5))
     if not new: return
     for thing, (x, y) in PLACES.items():
         inside = is_in(thing)

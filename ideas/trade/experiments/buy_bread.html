@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy bread</title>
+<meta name="description" content="Trade coins for loaves, and watch what both sides have together.">
+<link rel="stylesheet" href="../../../tech/build/site/style.css">
+<script src="../../../tech/build/site/experiment.js"></script>
+<body class="try">
+<table id="rows">
+<tbody>
+<tr><td><label for="loaves">Loaves you buy</label></td><td class="slide"><input id="loaves" type="range" min="0" max="10" value="3"></td><td class="num" id="n"></td></tr>
+<tr><td><label for="price">Coins for a loaf</label></td><td class="slide"><input id="price" type="range" min="1" max="5" value="2"></td><td class="num" id="p"></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th></th><th class="num">Coins</th><th class="num">Loaves</th></tr></thead>
+<tbody id="have"></tbody>
+</table>
+<p class="words" id="words" aria-live="polite"></p>
+<script id="model">
+// The same trade as model.py; test_model.py checks that they agree. Each side has [coins, loaves].
+const YOU = [20, 0], BAKER = [5, 10];
+function buy(loaves, price) {
+  const n = Math.min(loaves, BAKER[1], Math.floor(YOU[0] / price));
+  return [[YOU[0] - n * price, YOU[1] + n], [BAKER[0] + n * price, BAKER[1] - n]];
+}
+</script>
+<script>
+const at = id => document.getElementById(id);
+function show() {
+  const want = +at("loaves").value, price = +at("price").value, [you, baker] = buy(want, price), n = you[1];
+  at("n").textContent = want; at("p").textContent = price;
+  at("have").innerHTML = [["You", you], ["The baker", baker], ["Together", [you[0] + baker[0], you[1] + baker[1]]]].map(([name, [c, l]]) => `<tr><td>${name}</td><td class="num">${c}</td><td class="num">${l}</td></tr>`).join("");
+  at("words").textContent = !n ? "No trade yet." : (n < want ? `You can only pay for ${n}. ` : "") + `You gave ${n * price} ${n * price === 1 ? "coin" : "coins"} for ${n} ${n === 1 ? "loaf" : "loaves"}. Together you both still have 25 coins and 10 loaves.`;
+}
+["loaves", "price"].forEach(id => at(id).addEventListener("input", show)); show();
+</script>

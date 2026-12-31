@@ -9,7 +9,7 @@ import networkx as nx
 from pydantic import BaseModel, Field
 from tools.look import ROOT
 
-COMMANDS = set("begin end label kind standing uses lean say axiom follows drawing example why objection dropif essay textbf emph".split())
+COMMANDS = set("begin end label kind standing uses lean say axiom follows drawing example why objection dropif essay item textbf emph".split())
 MAX_IDEAS, MAX_WORDS, MAX_USES = 10, 150, 3
 VERDICTS = ("passed", "failed", "failed narrowly", "inconclusive", "not run")
 

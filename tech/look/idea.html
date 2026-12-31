@@ -13,7 +13,7 @@
 <tr><th scope="row">Proof</th><td>{{ 'one step is' if i.lean|length == 1 else 'some steps are' }} proved in Lean</td></tr>
 {% endif %}
 </table>
-{% if i.axioms %}
+{% if i.axioms or i.follows %}
 <table class="parts">
 {% for a in i.axioms %}
 <tr><th scope="row">Axiom {{ loop.index }}</th><td>{{ a|tex }}</td></tr>
@@ -29,7 +29,9 @@
 <tr><th scope="row">{{ name }}</th><td>{{ i.parts[key]|tex }}</td></tr>
 {% endfor %}
 </table>
-{{ i.essay|tex }}
+{% set essay = i.essay|tex %}
+{% if essay and not essay.startswith('<p>') and not essay.startswith('<ul>') %}<p>{{ essay }}</p>{% else %}{{ essay }}{% endif %}
+
 <h2>Tests</h2>
 <p>The model itself is checked by {{ checks }} automatic tests. {{ 'Against the world:' if i.tests else 'Nothing has been tested against the world yet.' }}</p>
 {% if i.tests %}
