@@ -81,3 +81,14 @@ def test_a_mistyped_command_is_caught(copy):
 
 def test_the_stylesheet_closes_every_bracket():
     for rule in (ROOT / "tech/look/style.css").read_text().splitlines(): assert rule.count("(") == rule.count(")"), rule
+
+def test_a_part_that_is_not_published_leaves_no_trace(copy):
+    f = copy / "ideas/theory.tex"
+    f.write_text(f.read_text().replace(" % not published", "").replace(r"\section{Markets}", r"\section{Markets} % not published"))
+    held, out = [i for i in IDEAS if i.part == "Markets"], build(copy, for_public=True)
+    files = {x.relative_to(out).as_posix() for x in out.rglob("*")}
+    assert held and "theta.html" in files and not any(i.folder in x.split("/")[-1].split(".")[0].split() or f"experiments/{i.folder}" in x for i in held for x in files)
+    for page in out.glob("*.html"):
+        text = page.read_text()
+        assert "Markets" not in text and not any(f'"{i.folder}.html"' in text or f", {i.title.lower()}.</b>" in text for i in held), page.name
+    for link in re.findall(r'href="([^"#]*)"', (out / "index.html").read_text()): assert (out / link).exists(), link

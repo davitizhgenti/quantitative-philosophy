@@ -20,7 +20,7 @@ Each idea is one folder in `ideas/`. For example, `ideas/existence/` holds:
 
 - `make` builds the website and opens it, without a server.
 - `make watch` rebuilds it each time you save. Refresh to see the change.
-- `make publish` runs every check, then puts the text and the website online. Commit first.
+- `make publish` runs every check, then puts the text and the website online. Commit first. Parts marked `% not published` in `theory.tex` stay off the website.
 
 `tech/` holds everything technical. You can ignore it to read or write the theory.
 

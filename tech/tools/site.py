@@ -1,6 +1,7 @@
 """Makes the website in tech/build/site from ideas/, with the templates in tech/look.
 
   python -m tools.site            make it once
+  python -m tools.site --public   make the one that goes online, in tech/build/public, without the parts marked "% not published"
   python -m tools.site --watch    make it again whenever something in ideas/ changes
 """
 import html, re, shutil, sys, time
@@ -8,7 +9,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from latex2mathml.converter import convert
 from markupsafe import Markup
 from pygraphviz import AGraph
-from tools.ideas import argument, every, load, parts, problems, standings, tally
+from tools.ideas import argument, load, parts, problems, public, standings, tally
 from tools.look import ROOT, tokens
 
 NAMES = {"example": "Example", "why": "Why believe it", "objection": "Best objection", "dropif": "Drop it if"}
@@ -54,17 +55,18 @@ def experiment(file, address):
     say = lambda pattern: html.unescape(m[1]) if (m := re.search(pattern, text)) else ""
     return dict(file=address, page=bool(text), name=say("<title>(.*?)</title>") or file.stem.replace("_", " "), what=say('<meta name="description" content="(.*?)">'))
 
-def build(root=ROOT):
-    ideas = load(root); now = standings(ideas)
+def build(root=ROOT, for_public=False):
+    text = public(root) if for_public else (root / "ideas/theory.tex").read_text().replace("\\input{decisions.tex}", (root / "ideas/decisions.tex").read_text())
+    ideas = load(root, text); now = standings(ideas)
     if bad := problems(ideas, root): raise SystemExit("\n".join(bad))
     env = Environment(loader=FileSystemLoader(root / "tech/look"), autoescape=True, undefined=StrictUndefined, trim_blocks=True)
     env.filters["tex"] = tex
-    pdf = root / "tech/build/pdf/theory.pdf"
-    shared = dict(title=argument((root / "ideas/theory.tex").read_text(), "title"), parts=parts(ideas), now=now, pdf=pdf.exists())
+    pdf = root / f"tech/build/pdf/{'public' if for_public else 'theory'}.pdf"
+    shared = dict(title=argument(text, "title"), parts=parts(ideas), now=now, pdf=pdf.exists())
     pages, copies = {}, {}                        # everything is made before the old site goes, so a mistake leaves it as it was
     def page(name, template, **k): pages[f"{name}.html"] = env.get_template(template).render(**shared, here=name, **k)
     page("index", "front.html", heading="", tally=tally, map_wide=draw_map(ideas, now, "LR"), map_tall=draw_map(ideas, now, "TB"))
-    page("decisions", "text.html", heading="Decisions", text=(root / "ideas/decisions.tex").read_text().split("\n", 1)[1])
+    page("decisions", "text.html", heading="Decisions", text=text.split("\\section{Decisions}\n")[1].split("\\end{document}")[0])
     for n, i in enumerate(ideas):
         here = root / "ideas" / i.folder
         page(i.folder, "idea.html", heading=i.title, number=n + 1, i=i, ideas=ideas, names=NAMES, above=[x for x in ideas if i.label in x.uses],
@@ -80,7 +82,7 @@ def build(root=ROOT):
     pages["style.css"] = ":root { " + " ".join(f"--{k}: {v};" for k, v in tokens(root).items()) + " }\n" + (root / "tech/look/style.css").read_text()
     copies |= {"experiment.js": root / "tech/look/experiment.js"} | {f.name: f for f in (root / "tech/fonts").iterdir() if f.suffix != ".ttf"}
     if pdf.exists(): copies["theory.pdf"] = pdf
-    out = root / "tech/build/site"
+    out = root / f"tech/build/{'public' if for_public else 'site'}"
     shutil.rmtree(out, ignore_errors=True)
     for name in [*pages, *copies]: (out / name).parent.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items(): (out / name).write_text(text)
@@ -98,4 +100,4 @@ def watch():
         time.sleep(.5)
 
 if __name__ == "__main__":
-    watch() if "--watch" in sys.argv else build()
+    watch() if "--watch" in sys.argv else build(for_public="--public" in sys.argv)

@@ -62,10 +62,20 @@ def parse(tex):
                 words=len(" ".join([say, *axioms, *follows, *parts.values()]).split()),
                 essay=argument(tex, "essay") or "")
 
-def load(root=ROOT):
-    """The ideas in theory.tex, in reading order."""
+def public(root=ROOT):
+    """theory.tex as the public sees it: without the parts marked "% not published", and without the decisions about them."""
+    text, folders = (root / "ideas/theory.tex").read_text(), r"\\input\{(\w+)/\w+\.tex\}"
+    held = re.findall(r"^\\section\{[^}]*\} *% not published\n(?:.*\n)*?(?=\n)", text, re.M)
+    names = [f.replace("_", " ") for h in held for f in re.findall(folders, h)]
+    for h in held: text = text.replace(h, "")
+    decisions = (root / "ideas/decisions.tex").read_text()
+    for n in names: decisions = re.sub(rf"^\\item \\textbf\{{[\d-]+, {n}\.\}}.*\n", "", decisions, flags=re.M)
+    return text.replace("\\input{decisions.tex}", decisions)
+
+def load(root=ROOT, text=None):
+    """The ideas in theory.tex, or in the text you give, in reading order."""
     ideas, part = [], ""
-    for section, folder in re.findall(r"^\\section\{(.*?)\}|^\\input\{(\w+)/\w+\.tex\}", (root / "ideas/theory.tex").read_text(), re.M):
+    for section, folder in re.findall(r"^\\section\{(.*?)\}|^\\input\{(\w+)/\w+\.tex\}", text or (root / "ideas/theory.tex").read_text(), re.M):
         if section: part = section
         else: ideas.append(parse((root / "ideas" / folder / f"{folder}.tex").read_text()).model_copy(update={"part": part}))
     for i in ideas:
