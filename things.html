@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things · Quantitative philosophy</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Quantitative philosophy</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+<li><a href="things.html" aria-current="page"><span>2</span><span>Things</span><span></span></a></li>
+<li><a href="change.html"><span>3</span><span>Change</span><span></span></a></li>
+<li><a href="trade.html"><span>4</span><span>Trade</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>5</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>6</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>7</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>8</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>9</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Quantitative philosophy</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+<li><a href="things.html" aria-current="page"><span>2</span><span>Things</span><span></span></a></li>
+<li><a href="change.html"><span>3</span><span>Change</span><span></span></a></li>
+<li><a href="trade.html"><span>4</span><span>Trade</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>5</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>6</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>7</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>8</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>9</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">2</span>Things</h1>
+<p class="say">A thing is any part of existence, up to all of it.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>definition</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2027-01-01</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="existence.html">Existence</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="change.html">Change</a></td></tr>
+</table>
+<table class="parts">
+<tr><th scope="row">So</th><td>A part of a thing is a thing too.</td></tr>
+<tr><th scope="row">So</th><td>Things together are a thing too.</td></tr>
+<tr><th scope="row">So</th><td>Existence is a thing too, the biggest one: it is a subset of itself.</td></tr>
+<tr><th scope="row">So</th><td>Every other thing is a part of it, so existence starts everything.</td></tr>
+</table>
+<div class="drawing"><img src="things.svg" width="720" height="440" alt="Drawing: Things"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>A grain of sand is a thing. So is a pile of it, and so is the beach. You are a thing, and so is each of your cells.</td></tr>
+<tr><th scope="row">Why believe it</th><td>Existence is a whole, and whatever exists is in it. So whatever exists is a part of it.</td></tr>
+<tr><th scope="row">Best objection</th><td>Then your shoe and the Moon together are a thing too. Yes. Nobody has a use for that thing, but it is there.</td></tr>
+<tr><th scope="row">Drop it if</th><td>we need to talk about something that exists and isn’t a part of existence.</td></tr>
+</table>
+
+<h2>Tests</h2>
+<p>The model itself is checked by 5 automatic tests. Nothing has been tested against the world yet.</p>
+<h2>Experiments</h2>
+<p><a href="experiments/things/pick_a_part.html">Pick a part</a>: A tiny world of twelve grains. Pick any part of it, and see how many things are in there.</p>
+<iframe src="experiments/things/pick_a_part.html" title="Pick a part"></iframe>
+<p class="turn">
+<a href="existence.html">1 Existence</a>
+<a href="change.html">3 Change</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

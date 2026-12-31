@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change · Quantitative philosophy</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Quantitative philosophy</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+<li><a href="things.html"><span>2</span><span>Things</span><span></span></a></li>
+<li><a href="change.html" aria-current="page"><span>3</span><span>Change</span><span></span></a></li>
+<li><a href="trade.html"><span>4</span><span>Trade</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>5</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>6</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>7</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>8</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>9</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Quantitative philosophy</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+<li><a href="things.html"><span>2</span><span>Things</span><span></span></a></li>
+<li><a href="change.html" aria-current="page"><span>3</span><span>Change</span><span></span></a></li>
+<li><a href="trade.html"><span>4</span><span>Trade</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>5</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>6</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>7</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>8</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>9</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">3</span>Change</h1>
+<p class="say">Things change through time, by cause and effect.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>assumption</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2027-01-01</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="things.html">Things</a></td></tr>
+<tr><th scope="row">Used by</th><td><a href="trade.html">Trade</a></td></tr>
+</table>
+<table class="parts">
+<tr><th scope="row">So</th><td>Nothing changes without a cause.</td></tr>
+<tr><th scope="row">So</th><td>The same causes always have the same effects.</td></tr>
+<tr><th scope="row">So</th><td>Memory is cause and effect too: something happened, and it changed your neurons.</td></tr>
+</table>
+<div class="drawing"><img src="change.svg" width="720" height="440" alt="Drawing: Change"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>It rains, so the wheat grows. The wheat grows, so there is bread.</td></tr>
+<tr><th scope="row">Why believe it</th><td>If you knew every detail, you could explain what happens next perfectly. We are unsure because we know too little, not because the world is.</td></tr>
+<tr><th scope="row">Best objection</th><td>Physics can’t name a cause for the moment an atom decays. Maybe there is one we don’t know, maybe there is none. This is the weakest point of the idea.</td></tr>
+<tr><th scope="row">Drop it if</th><td>the same causes, down to the last detail, can have two different effects.</td></tr>
+</table>
+<p><b>Where it comes from:</b> Conway’s Game of Life inspired my ideas of determinism. It is a world of squares with a few fixed rules and no chance. Every moment follows from the one before, and still it makes patterns nobody put there. You can try it below.</p><p><b>Still open:</b> existence is a thing too. So does it change as a whole, or only its parts?</p>
+<h2>Tests</h2>
+<p>The model itself is checked by 5 automatic tests. Nothing has been tested against the world yet.</p>
+<h2>Experiments</h2>
+<p><a href="experiments/change/one_cause.html">Change one cause</a>: This is Conway&#39;s Game of Life, a small world with fixed rules and no chance. Move time, then press a square to change one cause at the start.</p>
+<iframe src="experiments/change/one_cause.html" title="Change one cause"></iframe>
+<p class="turn">
+<a href="things.html">2 Things</a>
+<a href="trade.html">4 Trade</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

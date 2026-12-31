@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade · Quantitative philosophy</title>
+<link rel="stylesheet" href="style.css">
+<body class="sheet">
+<div class="side"><nav aria-label="Ideas">
+<a class="title" href="index.html">Quantitative philosophy</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+<li><a href="things.html"><span>2</span><span>Things</span><span></span></a></li>
+<li><a href="change.html"><span>3</span><span>Change</span><span></span></a></li>
+<li><a href="trade.html" aria-current="page"><span>4</span><span>Trade</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>5</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>6</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>7</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>8</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>9</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></div>
+<details class="menu"><summary>Ideas</summary><nav aria-label="Ideas">
+<a class="title" href="index.html">Quantitative philosophy</a>
+<p class="part">Ground</p>
+<ul>
+<li><a href="existence.html"><span>1</span><span>Existence</span><span></span></a></li>
+<li><a href="things.html"><span>2</span><span>Things</span><span></span></a></li>
+<li><a href="change.html"><span>3</span><span>Change</span><span></span></a></li>
+<li><a href="trade.html" aria-current="page"><span>4</span><span>Trade</span><span></span></a></li>
+</ul>
+<p class="part">Value</p>
+<ul>
+<li><a href="ends.html"><span>5</span><span>Ends</span><span></span></a></li>
+<li><a href="routes.html"><span>6</span><span>Routes</span><span></span></a></li>
+<li><a href="switch_price.html"><span>7</span><span>Switch price</span><span></span></a></li>
+<li><a href="theta.html"><span>8</span><span>Theta</span><span></span></a></li>
+<li><a href="omega.html"><span>9</span><span>Omega</span><span>proposed</span></a></li>
+</ul>
+<p class="also"><a href="index.html">Map</a><a href="decisions.html">Decisions</a><a href="theory.pdf">PDF</a></p>
+</nav></details>
+<main>
+<h1><span class="n">4</span>Trade</h1>
+<p class="say">Every action is a trade: something is always given for something.</p>
+<table class="facts">
+<tr><th scope="row">Kind</th><td>assumption</td></tr>
+<tr><th scope="row">Standing</th><td><span class="agreed">agreed</span>, 2027-01-01</td></tr>
+<tr><th scope="row">Rests on</th><td><a href="change.html">Change</a></td></tr>
+<tr><th scope="row">Used by</th><td>nothing yet</td></tr>
+</table>
+<table class="parts">
+<tr><th scope="row">So</th><td>Every trade has two sides, and both give and get.</td></tr>
+<tr><th scope="row">So</th><td>A trade makes nothing and loses nothing. It only passes things on.</td></tr>
+<tr><th scope="row">So</th><td>Theft and gifts are trades too: my money for my safety, my present for your happiness.</td></tr>
+</table>
+<div class="drawing"><img src="trade.svg" width="720" height="440" alt="Drawing: Trade"></div>
+<table class="parts">
+<tr><th scope="row">Example</th><td>You breathe in oxygen and give back CO2. A tree takes in that CO2 and gives back oxygen.</td></tr>
+<tr><th scope="row">Why believe it</th><td>Whatever acts changes something, and pays for it with something it had. An action that cost nothing would break the laws of physics.</td></tr>
+<tr><th scope="row">Best objection</th><td>The sun warms a rock and seems to get nothing for it. But the rock gives warmth back, and a little of it reaches the sun. The two sides needn’t be equal.</td></tr>
+<tr><th scope="row">Drop it if</th><td>something can act without giving anything up.</td></tr>
+</table>
+<p><b>Still open:</b> happiness and safety aren’t passed on the way money is. My present leaves me, but where does your happiness come from?</p>
+<h2>Tests</h2>
+<p>The model itself is checked by 5 automatic tests. Nothing has been tested against the world yet.</p>
+<h2>Experiments</h2>
+<p><a href="experiments/trade/buy_bread.html">Buy bread</a>: Trade coins for loaves, and watch what both sides have together.</p>
+<iframe src="experiments/trade/buy_bread.html" title="Buy bread"></iframe>
+<p class="turn">
+<a href="change.html">3 Change</a>
+<a href="ends.html">5 Ends</a>
+</p>
+</main>
+<script>
+// Each experiment says how tall it is.
+addEventListener("message", e => { for (const f of document.querySelectorAll("iframe")) if (f.contentWindow === e.source && e.data.height) f.style.height = e.data.height + "px"; });
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a part</title>
+<meta name="description" content="A tiny world of twelve grains. Pick any part of it, and see how many things are in there.">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../experiment.js"></script>
+<body class="try">
+<table id="rows">
+<tbody>
+<tr><td><label for="size">How many grains</label></td><td class="slide"><input id="size" type="range" min="1" max="12" value="4"></td><td class="num" id="n"></td></tr>
+<tr><td><label for="from">Start at grain</label></td><td class="slide"><input id="from" type="range" min="1" max="12" value="3"></td><td class="num" id="f"></td></tr>
+</tbody>
+</table>
+<svg id="pic" height="96" role="img" aria-label="Twelve grains, with a line around the ones you picked"></svg>
+<p class="words" id="words" aria-live="polite"></p>
+<script id="model">
+// The same world as model.py; test_model.py checks that they agree.
+const WORLD = 12, isThing = n => n > 0 && n <= WORLD, groups = n => 2 ** n - 1;
+</script>
+<script>
+const at = id => document.getElementById(id);
+function show() {
+  const n = +at("size").value;
+  at("from").max = WORLD - n + 1;
+  const from = +at("from").value, W = at("pic").clientWidth - 24, w = W / WORLD, r = Math.min(11, w * .36);
+  at("n").textContent = n; at("f").textContent = from;
+  at("pic").innerHTML = `<rect x="${12 + (from - 1) * w + 2}" y="22" width="${n * w - 4}" height="52" style="fill:none;stroke:var(--accent);stroke-width:2"/>`
+    + Array.from({ length: WORLD }, (_, i) => `<circle cx="${12 + w * (i + .5)}" cy="48" r="${r}" style="stroke:var(--muted);fill:var(--page)"/>`).join("");
+  at("words").textContent = n === WORLD ? `This is all of it: existence, the biggest thing here. With every part of it, that makes ${groups(n)} things.`
+    : n === 1 ? "One grain is a thing." : `These ${n} grains together are a thing. So is each grain, and every group of them: ${groups(n)} things in all.`;
+}
+["size", "from"].forEach(id => at(id).addEventListener("input", show)); addEventListener("resize", show); show();
+</script>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change one cause</title>
+<meta name="description" content="This is Conway's Game of Life, a small world with fixed rules and no chance. Move time, then press a square to change one cause at the start.">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../experiment.js"></script>
+<body class="try">
+<table id="rows">
+<tbody>
+<tr><td><label for="time">Time</label></td><td class="slide"><input id="time" type="range" min="0" max="60" value="0"></td><td class="num" id="t"></td></tr>
+</tbody>
+</table>
+<svg id="pic" role="img" aria-label="The world at this moment. Squares that differ because of your change are in colour"></svg>
+<p class="words" id="words" aria-live="polite"></p>
+<p class="words"><label><input type="checkbox" id="one"> Change one square at the start</label></p>
+<script id="model">
+// The same world as model.py; test_model.py checks that they agree. A square is its number: across + down * WIDE.
+const WIDE = 24, HIGH = 12, START = [[2, 1], [3, 2], [1, 3], [2, 3], [3, 3], [12, 5], [13, 5], [14, 5], [18, 7], [19, 7], [18, 8], [19, 8]].map(([x, y]) => x + y * WIDE).sort((a, b) => a - b);
+function step(alive) {
+  const now = new Set(alive), near = new Array(WIDE * HIGH).fill(0);
+  for (const c of alive) for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (a || b) near[(c % WIDE + a + WIDE) % WIDE + (Math.floor(c / WIDE) + b + HIGH) % HIGH * WIDE]++;
+  return near.flatMap((n, c) => n === 3 || (n === 2 && now.has(c)) ? [c] : []);
+}
+function later(alive, moments) { for (let i = 0; i < moments; i++) alive = step(alive); return alive; }
+const flip = (alive, c) => (alive.includes(c) ? alive.filter(x => x !== c) : [...alive, c]).sort((a, b) => a - b);
+</script>
+<script>
+const at = id => document.getElementById(id), pic = at("pic");
+let square = 12 + 6 * WIDE;
+function show() {
+  const t = +at("time").value, on = at("one").checked, s = Math.floor((pic.clientWidth - 24) / WIDE), left = (pic.clientWidth - s * WIDE) / 2;
+  const first = new Set(later(START, t)), now = new Set(on ? later(flip(START, square), t) : first), differ = on ? [...Array(WIDE * HIGH).keys()].filter(c => first.has(c) !== now.has(c)).length : 0;
+  pic.style.height = s * HIGH + 24 + "px"; at("t").textContent = t;
+  pic.innerHTML = Array.from({ length: WIDE * HIGH }, (_, c) => {
+    const d = first.has(c) !== now.has(c);
+    return `<rect data-c="${c}" x="${left + c % WIDE * s}" y="${12 + Math.floor(c / WIDE) * s}" width="${s}" height="${s}" style="cursor:pointer;stroke:var(${d ? "--accent" : "--grid"});fill:var(${now.has(c) ? d ? "--accent" : "--muted" : "--page"})"/>`;
+  }).join("");
+  at("words").textContent = !on ? (t ? `Moment ${t}. Go back and forth: it always happens the same way.` : "The start. Move time: every moment follows from the one before.")
+    : differ ? `You changed one square at the start. At moment ${t}, ${differ} ${differ === 1 ? "square is" : "squares are"} different because of it.` : `You changed one square at the start. At moment ${t}, nothing of it is left.`;
+}
+pic.addEventListener("click", e => { if (e.target.dataset.c) { square = +e.target.dataset.c; at("one").checked = true; show(); } });
+["time", "one"].forEach(id => at(id).addEventListener("input", show)); addEventListener("resize", show); show();
+</script>
